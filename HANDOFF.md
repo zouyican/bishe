@@ -17,7 +17,7 @@
 
 ## 最少需要读的文件
 
-50 题试跑状态：Qwen4-Max 计划已完成 200 个计划位置，199 个成功回包。`mathvista-704/shuffled` 两次 HTTP 400，因重复尝试所以 run 共 201 条 attempts。该题题干是 “Which two puzzle pieces form the larger square?”，答案为 `1 & 3`。原图和无图答错，白图答对，打乱图没有答案，不能把 HTTP 错误计作模型答错。总体为原图 43/50、无图 35/50、白图 36/50、打乱图 36/49。完整分析在 `artifacts/qwen4-mathvista-4condition-50-analysis.md`。Qwen3.7 计划尚未启动。登记累计 545 attempts、543 API successes、542 valid options、370,659 tokens。无图只发送题干/选项，白图仍发送白色图片。
+50 题试跑状态：Qwen4-Max 原计划完成 199/200 个成功输出，`mathvista-704/shuffled` 两次 HTTP 400。Qwen3.7 在共同 49 题、四条件计划完成 196/196 成功输出。共同 49 题条件准确率 Qwen4 为 43/49、35/49、35/49、36/49；Qwen3.7 为 44/49、33/49、31/49、44/49（原图、无图、白图、打乱图）。共同题随机猜测期望 24.5%，无图成绩高于此基线，原因待独立逐题复核。完整比较见 `artifacts/qwen4-qwen37-common49-final/`，分析见 `artifacts/qwen37-and-common49-analysis.md`。累计 registry 为 741 attempts、739 API successes、738 valid options、487,544 tokens。数据不能推广成完整 MathVista 成绩或总体模型排名。
 
 排除 704 后的 Qwen3.7 计划已冻结：`runs/qwen37-mathvista-4condition-49-ex704-v1`，49 题、196 trial、plan_id `2e97c79692c61f8379d2ee4e1017cd037e680a4b6675743319bdc660f2e8198a`，零执行。与 Qwen4 共同题集一致，未来 compare 命令见 `docs/MATHVISTA-PILOT-50.md`。无图高分分析见 `docs/NO-IMAGE-RESULTS-INTERPRETATION.md`，50 题按选项数计算的均匀随机正确期望约 24.4%，文字题干充分性是待复核解释，未证实记忆/泄漏。
 

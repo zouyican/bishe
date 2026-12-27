@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T06:23:29+00:00",
+  "recorded_at_utc": "2026-12-27T06:41:17+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -145,27 +145,27 @@
       "model": "qwen3.7-plus",
       "n_items": 49,
       "planned_trials": 196,
-      "attempts": 0,
-      "api_successes": 0,
-      "valid_option_outputs": 0,
+      "attempts": 196,
+      "api_successes": 196,
+      "valid_option_outputs": 196,
       "invalid_outputs": 0,
-      "total_tokens": 0,
-      "latest_stop_reason": "not_started",
+      "total_tokens": 116885,
+      "latest_stop_reason": "completed",
       "conditions": ["original", "no_image", "blank", "shuffled"],
       "excluded_ids": ["mathvista-704"],
-      "execution_note": "Prepared only. Selected IDs exactly match the Qwen4 50-item plan after excluding mathvista-704."
+      "execution_note": "User-started and completed. Selected IDs exactly match the Qwen4 50-item plan after excluding mathvista-704. 196/196 API responses were valid option outputs."
     }
   ],
   "totals": {
-    "attempts": 545,
-    "api_successes": 543,
-    "valid_option_outputs": 542,
+    "attempts": 741,
+    "api_successes": 739,
+    "valid_option_outputs": 738,
     "invalid_outputs": 1,
-    "total_tokens": 370659
+    "total_tokens": 487544
   },
   "budget": {
-    "ledger_entries": 545,
-    "reserved_cny": 92.03,
+    "ledger_entries": 741,
+    "reserved_cny": 97.91,
     "reserved_cny_is_actual_bill": false,
     "paygo_qwen37_estimated_cny": 0.119136,
     "provider_current_balance_checked": false
@@ -179,5 +179,5 @@
   ],
   "public_counterfactual_trials_executed": 0,
   "independent_image_necessity_review_completed": false,
-  "new_model_calls_during_checkpoint": 0
+  "new_model_calls_during_checkpoint": 196
 }
