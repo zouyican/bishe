@@ -1,8 +1,8 @@
 # 项目阶段记录与工作对齐
 
-更新日期：2026-12-25。项目目录：D:/Projects/visual-math-eval。
+更新日期：2026-12-27。项目目录：D:/Projects/visual-math-eval。
 
-新会话先读 AGENTS.md 和 HANDOFF.md，再按本文与实验登记接续。当前暂停追加实验，用户计划下次继续。
+新会话先读 AGENTS.md 和 HANDOFF.md，再按本文与实验登记接续。当前暂停追加实验，继续完成开题技术准备与图像必要性独立复核。
 
 本文件是协作内部状态记录，不是开题报告、论文正文或正式研究结论。后续以本文件、冻结实验计划和原始回包对齐进展。
 
@@ -171,3 +171,22 @@
 - docs/MODEL-LIFECYCLE.md：模型生命周期与费用依据。
 
 每次完成数据批次、真实实验或协议变更后更新本记录。区分计划、已执行、质量问题、描述性观察与研究结论，发现问题不静默覆盖。
+
+## 2026-12-27 开题技术准备
+
+- 已核对 Git 首次提交 `68d6d6f`，`main` 与 `origin/main` 对齐，提交包含源码、测试与文档。`data/`、`runs/`、`artifacts/` 仍由 `.gitignore` 排除，代码提交不等于实验材料已完整归档。
+- `.venv/Scripts/python.exe -m pytest -q` 离线测试为 41 passed。存在第三方 protobuf、Altair/jsonschema 弃用警告，测试通过。
+- 新增 `docs/OPENING-TECHNICAL-EVIDENCE.md`，汇总研究范围、输入条件、判分协议、已有可行性证据、后续阶段与结论边界。该文件是内部技术准备材料，不是正式开题报告或论文正文。
+- 新增 `docs/image-necessity-review-template.csv`，包含当前 MathVista 20 个 ID 和来源分组，复核判断字段均为空。程序核对数据集 ID 和来源标签后，20 项全部匹配。
+- 图像必要性复核尚未完成，未修改 `image_required` 标签。没有新增真实模型调用，没有改动历史实验或结果，`docs/EXPERIMENT-REGISTRY.json` 保持不变。
+
+## 2026-12-27 大规模数据与研究范围
+
+- 已用官方 MathVista testmini metadata 和图片仓库固定提交 `515b5a806227ff193c59bafd1b0bd17276d0a7db` 构建 `data/mathvista-math-targeted-293-v1/`。301 个 math-targeted 选择题候选经重复题去重和答案/选项完整性筛查后保留 293 题，图像逐一核对 Git blob SHA、SHA-256 和可读性；本地 `vme validate` 有效。
+- 该 293 题是一个 benchmark 内的候选题量，不是 293 个已完成实验题。图像必要性仍为 null，没有发送模型请求。MathVista 950 保留官方标签，后续仍需双口径报告。
+- 新增 `scripts/build_mathvista_math_targeted.py` 与 `tests/test_mathvista_bulk_selection.py`，固定筛选、去重、答案映射与空白复核表生成。最终完整 pytest 为 44 passed，121 个第三方弃用警告；数据 validate 有效 293 项。
+- 293 题本地 audit 输出 `artifacts/mathvista-math-targeted-293-audit/`，96 题适用于严格纯数字排序基线，空白图重复输入组为 0。该基线覆盖有限，不能代表所有题的随机猜测基线。
+- 新增 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`，说明研究意义、行为可测量边界、每个条件/模型的请求数以及候选贡献。官方 MathVerse README 已明确提供图表理解评测和 text-only 条件，所以“首次研究模型是否看图”不可作为创新说法。
+- MathVerse 的 GitHub 仓库许可证标注不能替代问题和图片来源许可核查。当前 Hugging Face 数据卡和图像未能通过 TLS 认证访问，未导入 MathVerse 数据。
+- 目前正式构建目录是 `data/mathvista-math-targeted-293-v1/`。`data/mathvista-math-targeted-295-v1/` 与 `data/mathvista-math-targeted-294-v1/` 是注明为 INCOMPLETE 的验证失败中间目录，不能用于实验。官方 866,978,570 字节源仓库 ZIP 仍在 `data/_download-cache/`，哈希已写入正式构建的 provenance。
+- `docs/EXPERIMENT-REGISTRY.json` 未改，因为数据准备和文献边界核查不是新模型实验。数据与源归档均被 Git 忽略，代码生成脚本和文档应单独版本提交。
