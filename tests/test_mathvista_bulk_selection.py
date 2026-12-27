@@ -42,6 +42,13 @@ def test_bulk_selection_excludes_ambiguous_choices_and_unmappable_answer():
     assert [row["pid"] for row in selected] == ["3"]
     assert duplicate_groups == []
     assert [row["pid"] for row in exclusions] == ["1", "2"]
+    assert exclusions[0]["reasons"] == [
+        "Choice strings are not unique.",
+        "Official answer does not uniquely match one choice string under the exact-content mapping rule.",
+    ]
+    assert exclusions[1]["reasons"] == [
+        "Official answer does not uniquely match one choice string under the exact-content mapping rule.",
+    ]
 
 
 def test_review_template_keeps_labels_empty(tmp_path):

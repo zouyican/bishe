@@ -189,4 +189,7 @@
 - 新增 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`，说明研究意义、行为可测量边界、每个条件/模型的请求数以及候选贡献。官方 MathVerse README 已明确提供图表理解评测和 text-only 条件，所以“首次研究模型是否看图”不可作为创新说法。
 - MathVerse 的 GitHub 仓库许可证标注不能替代问题和图片来源许可核查。当前 Hugging Face 数据卡和图像未能通过 TLS 认证访问，未导入 MathVerse 数据。
 - 目前正式构建目录是 `data/mathvista-math-targeted-293-v1/`。`data/mathvista-math-targeted-295-v1/` 与 `data/mathvista-math-targeted-294-v1/` 是注明为 INCOMPLETE 的验证失败中间目录，不能用于实验。官方 866,978,570 字节源仓库 ZIP 仍在 `data/_download-cache/`，哈希已写入正式构建的 provenance。
-- `docs/EXPERIMENT-REGISTRY.json` 未改，因为数据准备和文献边界核查不是新模型实验。数据与源归档均被 Git 忽略，代码生成脚本和文档应单独版本提交。
+- MathVista 候选数据构建时实验登记未改，因为没有模型实验。随后准备新模型计划时已在登记中加入两条 0 执行记录。数据与源归档均被 Git 忽略，代码生成脚本和文档应单独版本提交。
+- 后续发现需要登记准备计划，已为 Qwen4-Max 与 Qwen3.7-Plus 各生成 293 题、原图/白图/4×4 打乱图的 879 trial 计划，计划 ID 已写入登记，执行数仍为 0。当前每份计划按每次 0.25 元保留将占 219.75 元，高于其 25 元单批上限；150,000 Token 总上限和每次 4,000 Token 保留也会限制执行。不得直接启动，须先核算预算并生成新配置/新计划。
+- `docs/EXPERIMENT-REGISTRY.json` 已更新为包含两份未执行计划。历史真实请求总数仍是 344，预算台账仍为 86 元预留，未新增调用。
+- 本轮可追溯代码与技术材料已本地提交 `bd55c4d`，尚未推送。图片候选数据、运行计划和 867 MB 来源 ZIP 留在 Git 忽略目录。

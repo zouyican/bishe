@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-25T14:21:24.849976+00:00",
+  "recorded_at_utc": "2026-12-27T04:11:20+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -80,6 +80,34 @@
       "invalid_outputs": 1,
       "total_tokens": 57762,
       "latest_stop_reason": "completed"
+    },
+    {
+      "run_dir": "runs/qwen4-mathvista-mt293-v1",
+      "plan_id": "3a52ddcfd9a81479ca281b6dd4f86ad2f854498cf02cff1babf2ddc1b4752f87",
+      "model": "qwen4-max",
+      "n_items": 293,
+      "planned_trials": 879,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "execution_note": "Prepared only. Current budget settings reserve CNY 219.75 for 879 trials against a CNY 25 run cap, so do not execute this full plan without a reviewed budget revision."
+    },
+    {
+      "run_dir": "runs/qwen37-mathvista-mt293-v1",
+      "plan_id": "2b86a57992bed2a07dffa2bbce16528d8afce06641a461f4b21ca70ab8ab339b",
+      "model": "qwen3.7-plus",
+      "n_items": 293,
+      "planned_trials": 879,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "execution_note": "Prepared only. Current budget settings reserve CNY 219.75 for 879 trials against a CNY 25 run cap, so do not execute this full plan without a reviewed budget revision."
     }
   ],
   "totals": {
