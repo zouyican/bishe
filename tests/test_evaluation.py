@@ -154,6 +154,19 @@ def test_budget_and_api_credential_guard(tmp_path,demo,monkeypatch):
     assert "secret-not-logged" not in (out/"results.jsonl").read_text()
 
 
+def test_project_budget_cap_can_be_set_for_a_user_authorized_full_run(tmp_path,demo,monkeypatch):
+    cfg=tmp_path/"real.json";real_config(cfg,max_cny=5,reserve=.6)
+    config=read_json(cfg);config["budget"]["project_max_cny"]=120;write_json(cfg,config)
+    out=tmp_path/"run";make_plan(demo,cfg,out,limit=1,size=256,permutations=0,conditions=("original",))
+    monkeypatch.setenv("TEST_VISION_KEY","secret")
+    class Fake:
+        def predict(self,**kwargs):return {"text":'{"answer":"A"}',"usage":{"total_tokens":10}}
+    monkeypatch.setattr("vme.runner.get_model",lambda _:Fake())
+    status=run(out,tmp_path,execute=True,progress=lambda _:None)
+    assert status["new_calls"]==1 and status["stop_reason"]=="completed"
+    assert status["project_reserved_cny"]==.6
+
+
 def test_errors_preserve_reservation_and_require_explicit_retry(tmp_path,demo,monkeypatch):
     cfg=tmp_path/"real.json";real_config(cfg,max_cny=5,reserve=.25)
     out=tmp_path/"run";make_plan(demo,cfg,out,limit=1,size=256)

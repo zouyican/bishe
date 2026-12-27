@@ -252,4 +252,12 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - 按各题实际选项数计算的均匀随机猜测正确率期望为 26.35%，只作简单概率基线。
 - 发现 3 组不同题目共用同一张函数图，涉及 mathvista-23/430、154/224/950、223/296。保留题目，不当作完全独立图像样本。MathVista 950 保留官方答案口径。
 - 用户明确要求跳过独立文字充分性复核。本轮不使用之前的非盲辅助标签筛选或修改题目，也未新增 API 调用。
-- 运行前检查说明见 `docs/MATHVISTA-FULL293-READINESS.md`。下一批新计划仍为 50 题，两模型相同 ID、四条件，各 200 trial，等待用户检查数据后启动。
+- 运行前检查说明见 `docs/MATHVISTA-FULL293-READINESS.md`。全量剩余题计划见下一节。
+
+用户随后要求一次跑完全部剩余题，已把 243 题完整池为 Qwen4/Qwen3.7 冻结两份 972 trial 计划。两模型 ID 完全相同，无第一批 50 题重合。与已完成共同 49 题合计覆盖 292 个独立 ID，704 遵照前述要求排除。旧 next50 plans 已标记 superseded；当前一键入口见 `run-mathvista-all-remaining.cmd`，计划细节见 `docs/MATHVISTA-ALL-REMAINING-243.md`。
+- The one-click script runs Qwen4, then Qwen3.7, and exports both reports. On an API error or guard stop it exits. Relaunching resumes unfinished trials. Failed trials are not automatically retried.
+- The full-run configs use local `project_max_cny=120`. This only controls the local reservation stop condition. Runner code and a targeted test cover this setting.
+- Full test suite: 48 passed, 114 third-party deprecation warnings. Candidate data and both frozen plans validate. This preparation turn sent no model requests.
+- The one-click script runs Qwen4, then Qwen3.7, and exports both reports. On an API error or guard stop it exits. Relaunching resumes unfinished trials. Failed trials are not automatically retried.
+- The full-run configs use local `project_max_cny=120`. This only controls the local reservation stop condition. Runner code and a targeted test cover this setting.
+- Full test suite: 48 passed, 114 third-party deprecation warnings. Candidate data and both frozen plans validate. This preparation turn sent no model requests.

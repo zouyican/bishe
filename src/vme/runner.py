@@ -20,7 +20,10 @@ def budget_settings(cfg: dict):
     cap, reserve = b.get("max_cny", 0), b.get("reserve_per_call_cny", 0)
     if not 0 < reserve <= cap <= 100:
         raise ValueError("Require 0 < reserve_per_call_cny <= max_cny <= 100")
-    return float(cap), float(reserve)
+    project_cap = b.get("project_max_cny", 100)
+    if not isinstance(project_cap, (int, float)) or isinstance(project_cap, bool) or not 100 <= project_cap <= 1000:
+        raise ValueError("project_max_cny must be between 100 and 1000")
+    return float(cap), float(reserve), float(project_cap)
 
 
 def run(out: Path, project: Path, *, execute: bool = False, retry_errors: bool = False,
@@ -31,7 +34,7 @@ def run(out: Path, project: Path, *, execute: bool = False, retry_errors: bool =
     real = cfg["provider"] != "mock"
     if real and not execute:
         raise ValueError("Real model requests require --execute. Inspect the prepared plan first.")
-    cap, reserve = budget_settings(cfg) if real else (0.0, 0.0)
+    cap, reserve, project_cap = budget_settings(cfg) if real else (0.0, 0.0, 100.0)
     token_cap = cfg.get("budget", {}).get("max_recorded_tokens")
     token_reserve = cfg.get("budget", {}).get("reserve_per_call_tokens", 3000)
     if token_cap is not None and (type(token_cap) is not int or type(token_reserve) is not int
@@ -82,7 +85,7 @@ def run(out: Path, project: Path, *, execute: bool = False, retry_errors: bool =
                 if recorded_tokens + token_reserve > token_cap:
                     stop_reason = "token_limit"
                     break
-            if real and (run_reserved+reserve > cap+1e-9 or project_reserved+reserve > 100+1e-9):
+            if real and (run_reserved+reserve > cap+1e-9 or project_reserved+reserve > project_cap+1e-9):
                 stop_reason = "budget_limit"
                 break
             if real:
