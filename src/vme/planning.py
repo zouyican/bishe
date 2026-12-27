@@ -66,7 +66,8 @@ def load_model(path: Path) -> dict:
 
 def make_plan(dataset: Path, model_path: Path, out: Path, *, limit: int = 20,
               seed: int = 2027, size: int = 768, grid: int = 4, permutations: int = 3,
-              conditions: tuple[str, ...] = ("original", "blank", "shuffled", "counterfactual")):
+              conditions: tuple[str, ...] = ("original", "blank", "shuffled", "counterfactual"),
+              skip_conditions_by_item: dict[str, set[str]] | None = None):
     if out.exists() and any(out.iterdir()):
         raise ValueError("Output directory must be empty. Resume an existing run with the run command.")
     if limit <= 0 or not 128 <= size <= 2048 or not 2 <= grid <= 16 or not 0 <= permutations <= 20:
@@ -81,6 +82,16 @@ def make_plan(dataset: Path, model_path: Path, out: Path, *, limit: int = 20,
     items.sort(key=lambda x: x["id"])
     random.Random(seed).shuffle(items)
     items = items[:limit]
+    skip_conditions_by_item = skip_conditions_by_item or {}
+    item_ids = {item["id"] for item in items}
+    supported_conditions = {"original", "no_image", "blank", "shuffled", "counterfactual"}
+    for item_id, skipped in skip_conditions_by_item.items():
+        if item_id not in item_ids:
+            raise ValueError(f"Skipped-condition item is outside this plan: {item_id}")
+        if set(skipped) - supported_conditions:
+            raise ValueError(f"Unsupported skipped condition for {item_id}")
+        if set(skipped) & set(conditions) == set(conditions):
+            raise ValueError(f"All requested conditions are skipped for {item_id}")
     out.mkdir(parents=True, exist_ok=True)
     write_json(out/"model.json", cfg)
     trials = []
@@ -88,6 +99,8 @@ def make_plan(dataset: Path, model_path: Path, out: Path, *, limit: int = 20,
         uid = item["id"]
         key = fingerprint(uid)[:16]
         for condition in dict.fromkeys(conditions):
+            if condition in skip_conditions_by_item.get(uid, set()):
+                continue
             if condition == "counterfactual" and "counterfactual" not in item:
                 continue
             effective = {**item, **item.get("counterfactual", {})} if condition == "counterfactual" else item
@@ -121,6 +134,7 @@ def make_plan(dataset: Path, model_path: Path, out: Path, *, limit: int = 20,
         "dataset_sha256": file_hash(dataset), "model": cfg, "system_prompt": SYSTEM_PROMPT,
         "seed": seed, "size": size, "grid": grid, "permutations": permutations,
         "conditions": list(conditions), "n_items": len(items), "n_trials": len(trials),
+        "skipped_conditions_by_item": {uid: sorted(skipped) for uid, skipped in sorted(skip_conditions_by_item.items())},
         "selected_ids": [x["id"] for x in items], "trials_sha256": file_hash(out/"trials.jsonl"),
         "synthetic_only": all(t["synthetic"] for t in trials),
         "note": "Exploration demo; synthetic fixtures are not benchmark results."}

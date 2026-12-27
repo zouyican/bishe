@@ -254,10 +254,10 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - 用户明确要求跳过独立文字充分性复核。本轮不使用之前的非盲辅助标签筛选或修改题目，也未新增 API 调用。
 - 运行前检查说明见 `docs/MATHVISTA-FULL293-READINESS.md`。全量剩余题计划见下一节。
 
-用户随后要求一次跑完全部剩余题，已把 243 题完整池为 Qwen4/Qwen3.7 冻结两份 972 trial 计划。两模型 ID 完全相同，无第一批 50 题重合。与已完成共同 49 题合计覆盖 292 个独立 ID，704 遵照前述要求排除。旧 next50 plans 已标记 superseded；当前一键入口见 `run-mathvista-all-remaining.cmd`，计划细节见 `docs/MATHVISTA-ALL-REMAINING-243.md`。
-- The one-click script runs Qwen4, then Qwen3.7, and exports both reports. On an API error or guard stop it exits. Relaunching resumes unfinished trials. Failed trials are not automatically retried.
-- The full-run configs use local `project_max_cny=120`. This only controls the local reservation stop condition. Runner code and a targeted test cover this setting.
-- Full test suite: 48 passed, 114 third-party deprecation warnings. Candidate data and both frozen plans validate. This preparation turn sent no model requests.
+用户随后要求一次跑完全部剩余题。由于 243 题里有 16 题早期已跑过原图/白图/打乱图，现为 243 题冻结缺失条件计划：227 题各四条件，16 题只补无图，每模型 924 个新 trial。两模型题目 ID 与 skip 条件完全一致。与旧 pilot 结果合并后，mathvista-704 排除，共 292 个完整题目、每个条件两模型均有输入。当前一键入口见 `run-mathvista-all-remaining.cmd`，计划说明见 `docs/MATHVISTA-ALL-REMAINING-243.md`。
+- 一键脚本依序运行 Qwen4 和 Qwen3.7，并导出报告。遇 API 错误或保护阈值退出时停止；重新启动会跳过已成功 trial，不自动重试失败试次。
+- 全量配置本地 `project_max_cny=120`。它仅控制本地累计预留停止条件。runner 代码和测试支持该项。
+- 全套测试为 49 passed，114 个第三方弃用警告。候选数据和两份缺失条件计划均有效。本轮没有新模型请求。
 - The one-click script runs Qwen4, then Qwen3.7, and exports both reports. On an API error or guard stop it exits. Relaunching resumes unfinished trials. Failed trials are not automatically retried.
 - The full-run configs use local `project_max_cny=120`. This only controls the local reservation stop condition. Runner code and a targeted test cover this setting.
 - Full test suite: 48 passed, 114 third-party deprecation warnings. Candidate data and both frozen plans validate. This preparation turn sent no model requests.

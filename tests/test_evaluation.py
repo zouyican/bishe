@@ -95,6 +95,23 @@ def test_plan_mapping_and_reproducibility(tmp_path,demo,mock):
         assert set(im.getdata()) == {(255,255,255)}
 
 
+def test_plan_can_skip_only_conditions_already_completed_for_specific_items(tmp_path,demo,mock):
+    items=load_dataset(demo)
+    skipped_item=items[0]["id"]
+    out=tmp_path/"skip-conditions"
+    manifest=make_plan(demo,mock,out,limit=len(items),size=256,permutations=0,
+                       conditions=("original","no_image","blank","shuffled"),
+                       skip_conditions_by_item={skipped_item:{"original","blank","shuffled"}})
+    _,trials=verify_plan(out)
+    item_trials=[t for t in trials if t["item_id"]==skipped_item]
+    assert manifest["n_trials"]==len(items)*4-3
+    assert [t["condition"] for t in item_trials]==["no_image"]
+    with pytest.raises(ValueError,match="All requested conditions"):
+        make_plan(demo,mock,tmp_path/"skip-all",limit=len(items),size=256,permutations=0,
+                  conditions=("original","no_image"),
+                  skip_conditions_by_item={skipped_item:{"original","no_image","blank"}})
+
+
 def test_resume_does_not_repeat_successful_calls(tmp_path,demo,mock):
     out=plan(tmp_path,demo,mock)
     first=run(out,tmp_path,max_new_calls=3,progress=lambda _:None)

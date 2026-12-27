@@ -55,6 +55,7 @@ def parser():
     x.add_argument("--grid", type=int, default=4)
     x.add_argument("--permutations", type=int, default=3)
     x.add_argument("--conditions", nargs="+", default=["original", "blank", "shuffled", "counterfactual"])
+    x.add_argument("--skip-condition-for", nargs=2, action="append", default=[], metavar=("ITEM_ID", "CONDITION"))
     x = sub.add_parser("run", help="Run/resume; paid calls require --execute")
     x.add_argument("run_dir", type=Path)
     x.add_argument("--execute", action="store_true")
@@ -104,9 +105,12 @@ def main(argv=None):
         elif args.command == "import-jsonl":
             print(import_canonical(args.source, args.out))
         elif args.command == "prepare":
+            skipped = {}
+            for item_id, condition in args.skip_condition_for:
+                skipped.setdefault(item_id, set()).add(condition)
             manifest = make_plan(args.dataset, args.model, args.out, limit=args.limit,
                 seed=args.seed, size=args.size, grid=args.grid, permutations=args.permutations,
-                conditions=tuple(args.conditions))
+                conditions=tuple(args.conditions), skip_conditions_by_item=skipped)
             cfg = manifest["model"]
             b = cfg.get("budget", {})
             print(json.dumps({"plan_id": manifest["plan_id"], "n_items": manifest["n_items"],

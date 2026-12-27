@@ -6,8 +6,8 @@
 
 | 模型 | 目录 | Plan ID | 题目数 | trial 数 |
 |---|---|---|---:|---:|
-| Qwen4-Max | `runs/qwen4-mathvista-4condition-full243-v2` | `b6b948b52513ed6d06e0ff12fe6b05d457803d059f220bdc37c56e4f1e2c7535` | 243 | 972 |
-| Qwen3.7-Plus | `runs/qwen37-mathvista-4condition-full243-v2` | `58d0dacf0c995f1c21cd8671d1abed4e0014fa256eb043f817de1845716f4fa3` | 243 | 972 |
+| Qwen4-Max | `runs/qwen4-mathvista-allmissing-v3` | `107a456367c44fb0b94876c3b53b044051aad7554ea226c0148f29e35c83dd08` | 243 | 924 |
+| Qwen3.7-Plus | `runs/qwen37-mathvista-allmissing-v3` | `d8f92b69377c0c0c1a2f6ecf86b0d86930facbd4206fb5836effdeed925c93e0` | 243 | 924 |
 
 每道题使用原图、无图、白图和 4×4 切块打乱图。两个模型的 243 个 selected IDs 完全一致，且都不含第一批任何 ID。每个模型的计划题目数量是 243 道，不是 972 道独立题。
 
@@ -22,7 +22,7 @@ run-mathvista-all-remaining.cmd
 
 每个模型单批最多 972 个新 trial，单个运行目录累计 Token 防护阈值为 800,000。报告自动输出在相应目录的 `reports/report.html`。
 
-Full-run configs use a local project_max_cny value of 120 so both frozen plans can complete. This is only a local reservation guard and is not a provider billing cap or balance.
+Full-run configs use a local `project_max_cny` value of 120 so both frozen plans can complete. This is only a local reservation guard and is not a provider billing cap or balance.
 
 ## 分析口径
 

@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T08:59:37+00:00",
+  "recorded_at_utc": "2026-12-27T09:15:00+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -225,7 +225,7 @@
       "valid_option_outputs": 0,
       "invalid_outputs": 0,
       "total_tokens": 0,
-      "latest_stop_reason": "not_started",
+      "latest_stop_reason": "superseded_before_execution",
       "conditions": [
         "original",
         "no_image",
@@ -236,7 +236,8 @@
       "excluded_ids": [
         "mathvista-704"
       ],
-      "execution_note": "Prepared only. Covers every candidate item not in the first 50-item pilot, with four conditions."
+      "execution_note": "Superseded by no-repeat plans. 16 remaining items already had original/blank/shuffled results in early pilots, so only no_image is planned for those items.",
+      "skipped_conditions_by_item": 16
     },
     {
       "run_dir": "runs/qwen37-mathvista-4condition-full243-v2",
@@ -249,7 +250,7 @@
       "valid_option_outputs": 0,
       "invalid_outputs": 0,
       "total_tokens": 0,
-      "latest_stop_reason": "not_started",
+      "latest_stop_reason": "superseded_before_execution",
       "conditions": [
         "original",
         "no_image",
@@ -260,7 +261,50 @@
       "excluded_ids": [
         "mathvista-704"
       ],
-      "execution_note": "Prepared only. Selected IDs exactly match the Qwen4 full243 plan."
+      "execution_note": "Superseded by no-repeat plans. 16 remaining items already had original/blank/shuffled results in early pilots, so only no_image is planned for those items.",
+      "skipped_conditions_by_item": 16
+    },
+    {
+      "run_dir": "runs/qwen4-mathvista-allmissing-v3",
+      "plan_id": "107a456367c44fb0b94876c3b53b044051aad7554ea226c0148f29e35c83dd08",
+      "model": "qwen4-max",
+      "n_items": 243,
+      "planned_trials": 924,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "conditions": [
+        "original",
+        "no_image",
+        "blank",
+        "shuffled"
+      ],
+      "skipped_conditions_by_item": 16,
+      "execution_note": "Prepared only. For the 16 items that already had original/blank/shuffled in the early pilot, this plan only adds no_image."
+    },
+    {
+      "run_dir": "runs/qwen37-mathvista-allmissing-v3",
+      "plan_id": "d8f92b69377c0c0c1a2f6ecf86b0d86930facbd4206fb5836effdeed925c93e0",
+      "model": "qwen3.7-plus",
+      "n_items": 243,
+      "planned_trials": 924,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "conditions": [
+        "original",
+        "no_image",
+        "blank",
+        "shuffled"
+      ],
+      "skipped_conditions_by_item": 16,
+      "execution_note": "Prepared only. Selected IDs and skipped conditions exactly match the Qwen4 no-repeat plan."
     }
   ],
   "totals": {

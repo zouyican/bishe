@@ -25,7 +25,7 @@
 
 方法文献核查见 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`。MathVerse 2024 已对题目文本信息与视觉信息做多版本控制，且报告有模型无图得分更高。因此当前设计仍适合作为 MathVista pilot 的图像输入消融，但不能单独叫“是否读图”的充分测量。下一步先对共同 49 题盲于模型输出复核题干/选项是否能唯一解答，再按文字充分/图像必要/不确定分类分析配对分数。还需给 FunctionQA 和 puzzle 等少数题型补覆盖或收窄研究范围。DynaMath 2025 的可编程图像数值变体可作后续数学反事实设计参考。
 
-The user requested a single command for all remaining questions. Full-run preflight is complete. Two plans cover 243 new items each, 972 trials/model, same IDs, four conditions, excluding the first 50 IDs and item 704. Run entry is `run-mathvista-all-remaining.cmd`. Local project_max_cny is set to 120. Historical counters remain 741 attempts, 739 API successes, 738 valid options, 487,544 tokens. No new calls in preparation.
+The user requested a single command for all remaining questions. There are 243 candidate IDs after excluding the first Qwen4 50-ID batch. Sixteen of those IDs already had original/blank/shuffled outputs in earlier 20-item pilots, so the latest plans skip those conditions and request only no_image. The other 227 IDs get all four conditions. Each model has 924 new trials. The two manifests have identical IDs and skipped conditions. Run entry is `run-mathvista-all-remaining.cmd`. Combined with valid prior outputs and excluding 704, all 292 candidate IDs have the four conditions in both models. Local `project_max_cny=120`. Historical counters remain 741 attempts, 739 API successes, 738 valid options, 487,544 tokens. No new calls in preparation.
 
 共同 49 题真正不含答案与模型结果的独立复核包在 `data/mathvista-50-exclude-704-v2/text-only-independent-review-packet.csv`，provenance 有哈希。已填的 `text-only-sufficiency-review.csv` 是非盲辅助初审，不可当作独立标注。
 
