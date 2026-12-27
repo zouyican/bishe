@@ -1,0 +1,13 @@
+.venv/
+.env
+configs/*.local.json
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+data/
+runs/
+dist/
+build/
+artifacts/
+

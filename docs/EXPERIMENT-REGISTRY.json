@@ -1,0 +1,109 @@
+{
+  "recorded_at_utc": "2026-12-25T14:21:24.849976+00:00",
+  "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
+  "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
+  "runs": [
+    {
+      "run_dir": "runs/qwen-first-01",
+      "plan_id": "31601854da498cd4ef0ade562c4256f0eda477fbdc948c0dd0ca6dc843b08c28",
+      "model": "qwen4-max",
+      "n_items": 1,
+      "planned_trials": 3,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started"
+    },
+    {
+      "run_dir": "runs/qwen-first-02",
+      "plan_id": "cd702243be80ce57ee7ace5e48f6373ac8396febc39f5ca62427833e29ce11d8",
+      "model": "qwen4-max",
+      "n_items": 1,
+      "planned_trials": 3,
+      "attempts": 2,
+      "api_successes": 2,
+      "valid_option_outputs": 2,
+      "invalid_outputs": 0,
+      "total_tokens": 1448,
+      "latest_stop_reason": "call_limit"
+    },
+    {
+      "run_dir": "runs/qwen-full-demo-01",
+      "plan_id": "76507584402f1f8d6cec477febb656d69efb8bf34d754d433bb5bc04fe05b421",
+      "model": "qwen4-max",
+      "n_items": 24,
+      "planned_trials": 168,
+      "attempts": 168,
+      "api_successes": 168,
+      "valid_option_outputs": 168,
+      "invalid_outputs": 0,
+      "total_tokens": 122052,
+      "latest_stop_reason": "completed"
+    },
+    {
+      "run_dir": "runs/qwen-mathvista-pilot-01",
+      "plan_id": "af48f719cc11cf4ef073c78ee8cded0cbac6a7a321bbc0f745779678ee340132",
+      "model": "qwen4-max",
+      "n_items": 20,
+      "planned_trials": 80,
+      "attempts": 80,
+      "api_successes": 80,
+      "valid_option_outputs": 80,
+      "invalid_outputs": 0,
+      "total_tokens": 58521,
+      "latest_stop_reason": "completed"
+    },
+    {
+      "run_dir": "runs/qwen-repair-01",
+      "plan_id": "277e3f280d13937da9fe5258ccf967953a50a2b40e00367259415263c8a80a6b",
+      "model": "qwen4-max",
+      "n_items": 2,
+      "planned_trials": 14,
+      "attempts": 14,
+      "api_successes": 14,
+      "valid_option_outputs": 14,
+      "invalid_outputs": 0,
+      "total_tokens": 10150,
+      "latest_stop_reason": "completed"
+    },
+    {
+      "run_dir": "runs/qwen37-mathvista-pilot-01",
+      "plan_id": "4e86c296681722525836bdd57480cd4bec2cccc393390fadd665f88525cf0e46",
+      "model": "qwen3.7-plus",
+      "n_items": 20,
+      "planned_trials": 80,
+      "attempts": 80,
+      "api_successes": 80,
+      "valid_option_outputs": 79,
+      "invalid_outputs": 1,
+      "total_tokens": 57762,
+      "latest_stop_reason": "completed"
+    }
+  ],
+  "totals": {
+    "attempts": 344,
+    "api_successes": 344,
+    "valid_option_outputs": 343,
+    "invalid_outputs": 1,
+    "total_tokens": 249933
+  },
+  "budget": {
+    "ledger_entries": 344,
+    "reserved_cny": 86.0,
+    "reserved_cny_is_actual_bill": false,
+    "paygo_qwen37_estimated_cny": 0.119136,
+    "provider_current_balance_checked": false
+  },
+  "public_benchmark_count": 1,
+  "public_pilot_unique_items": 20,
+  "independent_model_family_count": 1,
+  "evaluated_models": [
+    "qwen4-max",
+    "qwen3.7-plus"
+  ],
+  "public_counterfactual_trials_executed": 0,
+  "independent_image_necessity_review_completed": false,
+  "new_model_calls_during_checkpoint": 0
+}

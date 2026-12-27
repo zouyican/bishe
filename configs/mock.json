@@ -1,0 +1,8 @@
+{
+  "provider": "mock",
+  "model": "mock-position-a",
+  "mock_mode": "position_a",
+  "temperature": 0,
+  "max_tokens": 128,
+  "budget": {"max_cny": 0}
+}

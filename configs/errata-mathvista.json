@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "MathVista",
+  "policy": "Keep official-label results unchanged. Additionally report a diagnostic view excluding documented problematic items. Never silently replace references.",
+  "entries": [
+    {
+      "item_id": "mathvista-950",
+      "status": "documented_official_issue",
+      "action": "exclude_in_diagnostic_view",
+      "issue_url": "https://github.com/lupantech/MathVista/issues/12",
+      "maintainer_reply_url": "https://github.com/lupantech/MathVista/issues/12#issuecomment-1938065309",
+      "issue_title": "Wrong answer to problems",
+      "issue_state": "closed",
+      "official_reference": "positive",
+      "reason": "The issue documents f/g naming inconsistency and negative slope in the visible g(x)=0.5^x graph. The maintainer acknowledged incorrect or ambiguous examples and stated they would retain them in the current version for evaluation consistency.",
+      "reference_override": null,
+      "closure_does_not_mean_reference_corrected": true
+    }
+  ]
+}

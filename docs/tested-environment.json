@@ -1,0 +1,14 @@
+{
+  "python": "3.12.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "visual-math-eval": "0.1.0",
+    "Pillow": "10.3.0",
+    "requests": "2.32.2",
+    "streamlit": "1.32.0",
+    "pandas": "2.2.2",
+    "pytest": "7.4.4"
+  },
+  "environment": "project .venv; existing machine packages reused",
+  "paid_api_calls": 0
+}

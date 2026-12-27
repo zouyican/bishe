@@ -1,0 +1,17 @@
+{
+  "provider": "openai_compatible",
+  "model": "REPLACE_WITH_CURRENT_VISION_MODEL_ID",
+  "base_url": "https://REPLACE_WITH_CONSOLE_ENDPOINT/compatible-mode/v1",
+  "api_key_env": "DASHSCOPE_API_KEY",
+  "temperature": 0,
+  "max_tokens": 128,
+  "timeout_seconds": 90,
+  "request_interval_seconds": 1,
+  "max_attempts_per_trial": 2,
+  "extra_body": {},
+  "budget": {
+    "max_cny": 5,
+    "reserve_per_call_cny": 0.25,
+    "prices_checked_by_user": false
+  }
+}
