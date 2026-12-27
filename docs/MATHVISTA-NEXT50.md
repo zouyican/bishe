@@ -2,6 +2,8 @@
 
 本文件记录第二批独立题目的冻结计划。第一批 50 题全部排除，固定种子抽取 50 个新 ID。与已完成的共同 49 题合并后，可形成 99 道不重复题目的探索性分析集。
 
+全量 293 题在运行前的检查入口见 `docs/MATHVISTA-FULL293-READINESS.md`，包括完整 inventory 和 6 页联系表。
+
 ## 设计
 
 - 候选池：`data/mathvista-next50-pool-v1/items.jsonl`，从 MathVista 293 题候选数据中去除第一批 Qwen4 50 个 ID 后得到 243 题。

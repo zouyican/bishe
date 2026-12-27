@@ -21,6 +21,8 @@
 
 排除 704 后的 Qwen3.7 计划：`runs/qwen37-mathvista-4condition-49-ex704-v1`，49 题、196 trial，已全部完成。`docs/MATHVISTA-PILOT-50.md` 有共同集比较命令。无图高分分析见 `docs/NO-IMAGE-RESULTS-INTERPRETATION.md`，原 50 题按选项数计算均匀随机正确期望约 24.4%，共同 49 题约 24.5%。文字题干充分性是待复核解释，未证实记忆/泄漏。
 
+用户要求跳过独立文字充分性复核，继续全量数据准备。293 题 schema/image/hash/baseline 检查入口见 `docs/MATHVISTA-FULL293-READINESS.md` 和 `artifacts/mathvista-full293-readiness/`。293 张图片均有效、非纯色；发现三组共用函数图，应在统计中视为相关簇。下一批两模型各 200 trial 已冻结在 `docs/MATHVISTA-NEXT50.md`，等待用户检查全量 inventory/contact sheets 并启动。
+
 方法文献核查见 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`。MathVerse 2024 已对题目文本信息与视觉信息做多版本控制，且报告有模型无图得分更高。因此当前设计仍适合作为 MathVista pilot 的图像输入消融，但不能单独叫“是否读图”的充分测量。下一步先对共同 49 题盲于模型输出复核题干/选项是否能唯一解答，再按文字充分/图像必要/不确定分类分析配对分数。还需给 FunctionQA 和 puzzle 等少数题型补覆盖或收窄研究范围。DynaMath 2025 的可编程图像数值变体可作后续数学反事实设计参考。
 
 用户要求跳过独立文字充分性复核，继续增加实测题量。已从 293 题候选池去除第一批 50 个 ID，并固定 seed 2028 选出下一批 50 个新题。Qwen4/Qwen3.7 各 200 trials，四条件，命令见 `docs/MATHVISTA-NEXT50.md`。Plan IDs 登记在 registry，执行数均为 0。完成后两批共 99 个不同 ID；题型仍偏向几何，解释时需按实际分布限定结论。

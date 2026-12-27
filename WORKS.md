@@ -244,3 +244,12 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - Qwen4-Max 与 Qwen3.7-Plus 各冻结 200 trials，条件为原图/无图/白图/4×4 打乱图各 50 次。Plan ID 见 `docs/EXPERIMENT-REGISTRY.json`，运行命令见 `docs/MATHVISTA-NEXT50.md`。
 - 新批次来源构成为 UniGeo 13、Geometry3K 13、GeoQA+ 10、IQTest 5、FunctionQA 3、IconQA 2、GEOS 2、PaperQA 1、TheoremQA 1；context 含 38 道 geometry diagram、5 道 puzzle test、3 道 function plot、2 道 abstract scene、1 道 line plot、1 道 scientific figure。两批合并后可分析 99 个不同题目，但几何题占比仍高。
 - 以上均为冻结计划，真实 API 请求尚未执行。本轮没有助手发起模型调用。registry 历史累计不变。
+
+## 全量 293 题运行前检查包
+
+- 新增 `scripts/create_mathvista_readiness.py`，运行后生成 `artifacts/mathvista-full293-readiness/`：全题 inventory、机器可读检查结果和 6 页图片联系表。
+- 293 项重新通过项目 schema 验证；图片 293/293 可解码、0 张纯色；选项数为 2–8；完全重复题干+选项组为 0；白图下完全重复输入组为 0；严格纯数字排序基线适用 96 项。
+- 按各题实际选项数计算的均匀随机猜测正确率期望为 26.35%，只作简单概率基线。
+- 发现 3 组不同题目共用同一张函数图，涉及 mathvista-23/430、154/224/950、223/296。保留题目，不当作完全独立图像样本。MathVista 950 保留官方答案口径。
+- 用户明确要求跳过独立文字充分性复核。本轮不使用之前的非盲辅助标签筛选或修改题目，也未新增 API 调用。
+- 运行前检查说明见 `docs/MATHVISTA-FULL293-READINESS.md`。下一批新计划仍为 50 题，两模型相同 ID、四条件，各 200 trial，等待用户检查数据后启动。
