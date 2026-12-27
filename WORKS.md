@@ -184,7 +184,7 @@
 
 - 已用官方 MathVista testmini metadata 和图片仓库固定提交 `515b5a806227ff193c59bafd1b0bd17276d0a7db` 构建 `data/mathvista-math-targeted-293-v1/`。301 个 math-targeted 选择题候选经重复题去重和答案/选项完整性筛查后保留 293 题，图像逐一核对 Git blob SHA、SHA-256 和可读性；本地 `vme validate` 有效。
 - 该 293 题是一个 benchmark 内的候选题量，不是 293 个已完成实验题。图像必要性仍为 null，没有发送模型请求。MathVista 950 保留官方标签，后续仍需双口径报告。
-- 新增 `scripts/build_mathvista_math_targeted.py` 与 `tests/test_mathvista_bulk_selection.py`，固定筛选、去重、答案映射与空白复核表生成。最终完整 pytest 为 44 passed，121 个第三方弃用警告；数据 validate 有效 293 项。
+- 新增 `scripts/build_mathvista_math_targeted.py` 与 `tests/test_mathvista_bulk_selection.py`，固定筛选、去重、答案映射与空白复核表生成。最终完整 pytest 为 44 passed，114 个第三方弃用警告；数据 validate 有效 293 项。
 - 293 题本地 audit 输出 `artifacts/mathvista-math-targeted-293-audit/`，96 题适用于严格纯数字排序基线，空白图重复输入组为 0。该基线覆盖有限，不能代表所有题的随机猜测基线。
 - 新增 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`，说明研究意义、行为可测量边界、每个条件/模型的请求数以及候选贡献。官方 MathVerse README 已明确提供图表理解评测和 text-only 条件，所以“首次研究模型是否看图”不可作为创新说法。
 - MathVerse 的 GitHub 仓库许可证标注不能替代问题和图片来源许可核查。当前 Hugging Face 数据卡和图像未能通过 TLS 认证访问，未导入 MathVerse 数据。

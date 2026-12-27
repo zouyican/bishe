@@ -13,7 +13,7 @@
 - 本地预算台账累计预留 86 元，不是实际消费；Qwen3.7 上一轮按未折扣配置估算约 0.119136 元，不是账单。
 - 当前没有待助手自动启动的新调用。源码首版已形成 Git 提交；实验材料仍需清单和哈希关联，避免误以为被 Git 忽略的数据与回包已经纳入版本归档。
 
-2026-12-27 状态补充：新增技术材料见 `docs/OPENING-TECHNICAL-EVIDENCE.md` 和 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`。MathVista 候选数据位于 `data/mathvista-math-targeted-293-v1/`，293 题、来源/图像哈希齐全，带空白复核表但 image_required 尚未复核。离线 pytest 为 44 passed，数据 validate 有效，audit 的严格纯数字排序基线适用于 96 题、空白图重复输入组为 0。MathVerse 已有图表理解研究和 text-only 条件，不得声称该方向首次；其数据许可与图片尚未核实。两款 Qwen 已各生成 879 trial、三条件的新计划，计划 ID 与零执行数写入实验登记。当前每份全量预留 219.75 元，高于 25 元单批上限，且 token cap 150,000 / 每次 4,000；切勿直接执行，先核算并创建合规新计划。历史请求仍为 344，86 元为预留不是账单。无真实或 mock 模型调用。代码和文档提交 `bd55c4d` 已本地提交，尚未推送。数据/运行/来源 ZIP 被 Git 忽略。
+2026-12-27 状态补充：新增技术材料见 `docs/OPENING-TECHNICAL-EVIDENCE.md` 和 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`。MathVista 候选数据位于 `data/mathvista-math-targeted-293-v1/`，293 题、来源/图像哈希齐全，带空白复核表但 image_required 尚未复核。离线 pytest 为 44 passed，114 个第三方弃用警告；数据 validate 有效，audit 的严格纯数字排序基线适用于 96 题、空白图重复输入组为 0。MathVerse 已有图表理解研究和 text-only 条件，不得声称该方向首次；其数据许可与图片尚未核实。两款 Qwen 已各生成 879 trial、三条件的新计划，计划 ID 与零执行数写入实验登记。当前两份计划尚不能完整执行，配置保留单批、项目累计预留和 Token 上限。历史请求仍为 344，86 元为预留金额。无真实或 mock 模型调用。代码/文档提交 `bd55c4d`、`ff46389` 在本地，尚未推送。数据/运行/来源 ZIP 被 Git 忽略。
 
 ## 最少需要读的文件
 
