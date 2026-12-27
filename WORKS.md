@@ -234,5 +234,5 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - 已核对 DynaMath（ICLR 2025，arXiv:2411.00836），其通过程序化生成视觉数值/函数变化的多版本题来测稳健性，可借鉴在本项目构造数学有效且答案随图变化的反事实题时使用程序验证。
 - 已核对 MathVista（ICLR 2024，arXiv:2310.02255）与 Vision Language Models are blind（arXiv:2407.06581）。它们提醒总分会混合图像必要性与其他数学/知识因素，视觉识别能力也应与数学推理解耦。
 - 新增 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`，给出当前方法边界、题干充分性盲审规则、分层报告和后续改进路径。项目方向可继续，但需将 49 题定位为 pilot，并避免把原题无图/4×4 打乱包装成模型内部视觉能力证明。
-- 已为共同 49 题准备 `data/mathvista-50-exclude-704-v2/text-only-sufficiency-review.csv`。表中只有原题干、选项和来源，不含官方答案或模型输出，并在 provenance 记录 SHA-256。先完成人工/独立复核，再对照逐题模型结果。
+- 已为共同 49 题准备 `data/mathvista-50-exclude-704-v2/text-only-independent-review-packet.csv`。复核包只有原题干、选项和来源，不含官方答案或模型输出，并在 provenance 记录 SHA-256。另表 `text-only-sufficiency-review.csv` 只保存非盲辅助初审结果。
 - 已基于题干和标准数学规则填写一版辅助初审，分布是文字充分 19、需要图像 25、文字判断不确定 5。复核者在此对话先前看过结果，因此这些明确是非盲、非独立 provisional 标签，不能作为结论。CSV 中逐题记录证据、替代解读和信心，下一步需独立审核后再合并预测结果。

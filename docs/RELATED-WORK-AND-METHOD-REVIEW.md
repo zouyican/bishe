@@ -51,9 +51,9 @@ Rahmanzadehgervi et al. (2024), *Vision Language Models are blind: Failing to tr
 
 ### 阶段一，独立判断题目是否文字可解
 
-已先生成 `data/mathvista-50-exclude-704-v2/text-only-sufficiency-review.csv`。该表含共同 49 题的原始题干、选项、来源和图像上下文，不含标准答案、模型答案或正确/错误结果。数据 provenance 保存其 SHA-256。复核时先不要打开逐题模型报告和答案映射。
+独立复核包为 `data/mathvista-50-exclude-704-v2/text-only-independent-review-packet.csv`。它含共同 49 题的原始题干、选项、来源和图像上下文，不含标准答案、模型答案或正确/错误结果。数据 provenance 保存其 SHA-256。复核时先不要打开逐题模型报告和参考答案。
 
-之后完成了一版明确标记的非盲辅助初审：19 题暂判文字足够，25 题暂判文字缺少求唯一答案所需的图像信息，5 题暂不确定。初审者先前已经看过逐题模型结果，因此这些数不算盲审标签，也不能直接用于正式结论。见 `data/mathvista-50-exclude-704-v2/text-only-sufficiency-review.csv` 中 `reviewer_id=assistant_provisional_nonblind` 的记录。不同意或低信心项要由独立复核者重新判断。
+另有 `text-only-sufficiency-review.csv` 保存明确标记的非盲辅助初审：19 题暂判文字足够，25 题暂判文字缺少求唯一答案所需的图像信息，5 题暂不确定。初审者先前已经看过逐题模型结果，因此这些数不算盲审标签，也不能直接用于正式结论。不同意或低信心项要由独立复核者重新判断。
 
 对共同 49 题在复核者看不到模型回答时填写复核表。逐题记录：
 
