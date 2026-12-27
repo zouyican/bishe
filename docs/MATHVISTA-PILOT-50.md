@@ -15,14 +15,14 @@
 
 | 模型 | 目录 | Plan ID | 状态 |
 |---|---|---|---|
-| Qwen4-Max | `runs/qwen4-mathvista-4condition-50-v1` | `a5e7ab08d085146e440fbeb9a3cfd11338c7bc18b953e2a0c6766a24dc368cdd` | 未启动 |
+| Qwen4-Max | `runs/qwen4-mathvista-4condition-50-v1` | `a5e7ab08d085146e440fbeb9a3cfd11338c7bc18b953e2a0c6766a24dc368cdd` | 已请求 25 次，24 次成功，175 个 trial 待运行 |
 | Qwen3.7-Plus | `runs/qwen37-mathvista-4condition-50-v1` | `d631cd891f48a315dcd8fb8e3452fffb71e72cb96cd550feafd5a326e436efd1` | 未启动 |
 
 计划文件固定了模型配置、样本 ID、问题/选项映射、条件图片哈希、提示词和条件标签。两计划已验证样本与条件一致。真实模型调用由用户逐条明确启动。
 
 ## 用户启动命令
 
-先在项目根目录执行第一条，完成后再执行第二条。不要改冻结计划中的文件。
+Qwen4-Max 第一次运行在 `mathvista-704` 的 shuffled 条件收到 HTTP 400 后停止。计划哈希和出错输入图像均通过本地校验。原始服务端响应正文没有保存，因此无法离线判断错误原因。重跑同一 Qwen4 命令会跳过已有成功记录和该错误记录，然后继续剩余 trial；不会自动重试失败项。若需重试 704，先检查服务商控制台，再显式添加 `--retry-errors`。完成 Qwen4 后再运行 Qwen3.7。不要改冻结计划中的文件。
 
 ```powershell
 cd D:\Projects\visual-math-eval
@@ -41,7 +41,7 @@ cd D:\Projects\visual-math-eval
 .\.venv\Scripts\python.exe -m vme report runs\qwen37-mathvista-4condition-50-v1
 ```
 
-期望每目录完成 200 次请求。若模型接口失败、记录用量不满足保护阈值或请求状态不明，程序会停下或保留待查记录。此时先检查该目录的 results 和预算台账，再决定是否恢复，不要自动补发。
+期望每目录有 200 条成功回包。若模型接口失败、记录用量不满足保护阈值或请求状态不明，程序会停下或保留待查记录。正常重跑命令会继续未完成请求并跳过已成功/失败项；失败项只有使用 `--retry-errors` 才会重试。
 
 ## 解释范围
 

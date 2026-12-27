@@ -17,7 +17,7 @@
 
 ## 最少需要读的文件
 
-50 题试跑状态：新增 `docs/MATHVISTA-PILOT-50.md`。计划数据是从 293 题 MathVista 候选集按 seed 2027 抽取的相同 50 题。Qwen4-Max 和 Qwen3.7-Plus 各 200 trials，条件含原图、无图（不发图像字段）、白图、4×4 打乱图。plan_id 与 0 执行数已登记。新增无图 API 内容构造、计划哈希校验和报告显示。离线 pytest 45 passed；293 题数据 validate 有效。没有新增真实模型请求。
+50 题试跑状态：用户已启动 Qwen4-Max 计划，25 次请求中 24 次成功，mathvista-704/shuffled 收到 HTTP 400，175 个 trial 待运行。结果正文未存，错误原因未知，不自动重试。按同一命令继续会跳过已有错误项并运行其余请求；重试 704 需显式 `--retry-errors`。Qwen3.7 计划尚未启动。登记累计历史 369 attempts、368 API successes、367 valid options、262,900 tokens。四条件目前不平衡，勿解释部分准确率。无图只发送题干/选项，白图仍发送白色图片。
 
 1. AGENTS.md：用户约束、调用分工、学校写作要求。
 2. WORKS.md：完整阶段记录、工作范围、已知问题、下一阶段顺序。
