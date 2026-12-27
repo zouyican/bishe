@@ -70,7 +70,7 @@ def report(out: Path):
             "correct": k, "accuracy": k/n if n else None, "ci95_low": lo, "ci95_high": hi})
     paired = []
     for condition in ("no_image", "blank", "shuffled", "counterfactual"):
-        targets = {t["item_id"]:t for t in joined if t["condition"] == condition}
+        targets = {t["item_id"]:t for t in joined if t["condition"] == condition and t["item_id"] in base}
         for dim in ("all", "dataset", "topic", "difficulty", "image_required"):
             values = ["all"] if dim == "all" else sorted({str(t.get(dim, "unknown")) for t in targets.values()})
             for value in values:
@@ -119,7 +119,9 @@ def report(out: Path):
     cases = []
     for t in joined:
         category = None
-        b = base[t["item_id"]]
+        b = base.get(t["item_id"])
+        if b is None:
+            continue
         if t["status"] == "error": category = "api_error"
         elif t["status"] == "ok":
             if t.get("predicted_index") is None: category = "invalid_or_truncated_response"

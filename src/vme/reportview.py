@@ -56,7 +56,9 @@ def render_report(path: Path, summary, accuracy, paired, positions, cases, joine
     item_cards = []
     for uid in sorted({t["item_id"] for t in joined}):
         rows = [t for t in joined if t["item_id"]==uid]
-        original = next(t for t in rows if t["condition"]=="original" and not t["permutation"])
+        original = next((t for t in rows if t["condition"]=="original" and not t["permutation"]), None)
+        if original is None:
+            continue
         panels = []
         for condition in ("original","no_image","blank","shuffled","counterfactual"):
             t = next((t for t in rows if t["condition"]==condition and not t["permutation"]),None)

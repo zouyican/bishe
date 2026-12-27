@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T09:15:00+00:00",
+  "recorded_at_utc": "2026-12-27T11:26:27.831101+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -270,12 +270,12 @@
       "model": "qwen4-max",
       "n_items": 243,
       "planned_trials": 924,
-      "attempts": 0,
-      "api_successes": 0,
-      "valid_option_outputs": 0,
+      "attempts": 924,
+      "api_successes": 924,
+      "valid_option_outputs": 924,
       "invalid_outputs": 0,
-      "total_tokens": 0,
-      "latest_stop_reason": "not_started",
+      "total_tokens": 548873,
+      "latest_stop_reason": "completed",
       "conditions": [
         "original",
         "no_image",
@@ -283,7 +283,7 @@
         "shuffled"
       ],
       "skipped_conditions_by_item": 16,
-      "execution_note": "Prepared only. For the 16 items that already had original/blank/shuffled in the early pilot, this plan only adds no_image."
+      "execution_note": "User-started and completed. 924/924 API responses were valid option outputs."
     },
     {
       "run_dir": "runs/qwen37-mathvista-allmissing-v3",
@@ -291,12 +291,12 @@
       "model": "qwen3.7-plus",
       "n_items": 243,
       "planned_trials": 924,
-      "attempts": 0,
-      "api_successes": 0,
-      "valid_option_outputs": 0,
+      "attempts": 924,
+      "api_successes": 924,
+      "valid_option_outputs": 924,
       "invalid_outputs": 0,
-      "total_tokens": 0,
-      "latest_stop_reason": "not_started",
+      "total_tokens": 540867,
+      "latest_stop_reason": "completed",
       "conditions": [
         "original",
         "no_image",
@@ -304,19 +304,19 @@
         "shuffled"
       ],
       "skipped_conditions_by_item": 16,
-      "execution_note": "Prepared only. Selected IDs and skipped conditions exactly match the Qwen4 no-repeat plan."
+      "execution_note": "User-started and completed. 924/924 API responses were valid option outputs."
     }
   ],
   "totals": {
-    "attempts": 741,
-    "api_successes": 739,
-    "valid_option_outputs": 738,
+    "attempts": 2589,
+    "api_successes": 2587,
+    "valid_option_outputs": 2586,
     "invalid_outputs": 1,
-    "total_tokens": 487544
+    "total_tokens": 1577284
   },
   "budget": {
-    "ledger_entries": 741,
-    "reserved_cny": 97.91,
+    "ledger_entries": 2589,
+    "reserved_cny": 107.15,
     "reserved_cny_is_actual_bill": false,
     "paygo_qwen37_estimated_cny": 0.119136,
     "provider_current_balance_checked": false
@@ -330,5 +330,5 @@
   ],
   "public_counterfactual_trials_executed": 0,
   "independent_image_necessity_review_completed": false,
-  "new_model_calls_during_checkpoint": 0
+  "new_model_calls_during_checkpoint": 1848
 }

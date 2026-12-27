@@ -97,3 +97,4 @@ Qwen3.7 的 mathvista-737 空白图回包先指出缺少边长，后达到 128 T
 ## 新会话的第一条建议
 
 核对当前文件与登记是否一致，简要复述阶段和约束，然后执行用户指定的下一步。用户如果只问状态就不要自行启动新实验。
+The full missing-condition batch is complete. Qwen4-Max and Qwen3.7-Plus each have 924/924 successful valid outputs. Use `runs/qwen4-mathvista-allmissing-v3` and `runs/qwen37-mathvista-allmissing-v3` for the new reports. The report exporter now handles the 16 items with no original trial in the current batch. Combined registry totals are 2,589 attempts, 2,587 API successes, 2,586 valid options, and 1,577,284 tokens.
