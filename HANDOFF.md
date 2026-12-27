@@ -1,6 +1,6 @@
 # 新会话交接
 
-更新：2026-12-27。开题技术准备中新增 MathVista 293 题候选集和两模型各 50 题的四条件试跑计划。真实请求由用户启动。
+更新：2026-12-27。MathVista 293 题候选集、Qwen4 50 题试跑和 Qwen3.7 共同 49 题试跑均已完成。当前重点是解释题干充分性与视觉信息依赖边界。
 
 ## 30 秒了解状态
 
@@ -9,17 +9,19 @@
 - 一个公开 benchmark：MathVista testmini 的固定 20 题（函数 8、几何 12）。
 - 两模型：Qwen4-Max 与 Qwen3.7-Plus，各同题 80 次请求；同属 Qwen 系列。
 - 另完成合成题 168 次探索、14 次绘图修复补测及 2 次连通检查。
-- 截至 Qwen4 50 题试跑后累计 545 次请求尝试、543 次 API 成功、542 次有效选项、370,659 Token。历史有 1 次截断，Qwen4 新批次有 2 次 HTTP 400 尝试，均落在 mathvista-704/shuffled 这一独立 trial。
+- 累计 741 次请求尝试、739 次 API 成功、738 次有效选项、487,544 Token。历史有 1 次截断，Qwen4 新批次对 mathvista-704/shuffled 的两次 HTTP 400 尝试属于同一个 trial。
 - 本地预算台账累计预留 86 元，不是实际消费；Qwen3.7 上一轮按未折扣配置估算约 0.119136 元，不是账单。
-- Qwen4 50 题四条件试跑已完成 199/200 个 trial。Qwen3.7-Plus 的共同 49 题计划未启动，真实调用由用户启动。
+- Qwen4 50 题计划的 200 个位置中有 199 个有效回包。Qwen3.7-Plus 共同 49 题计划 196/196 成功。
 
 2026-12-27 状态补充：新增技术材料见 `docs/OPENING-TECHNICAL-EVIDENCE.md` 和 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`。MathVista 候选数据位于 `data/mathvista-math-targeted-293-v1/`，293 题、来源/图像哈希齐全，带空白复核表但 image_required 尚未复核。离线 pytest 为 44 passed，114 个第三方弃用警告；数据 validate 有效，audit 的严格纯数字排序基线适用于 96 题、空白图重复输入组为 0。MathVerse 已有图表理解研究和 text-only 条件，不得声称该方向首次；其数据许可与图片尚未核实。两款 Qwen 已各生成 879 trial、三条件的新计划，计划 ID 与零执行数写入实验登记。当前两份计划尚不能完整执行，配置保留单批、项目累计预留和 Token 上限。历史请求仍为 344，86 元为预留金额。无真实或 mock 模型调用。代码/文档提交 `bd55c4d`、`ff46389` 在本地，尚未推送。数据/运行/来源 ZIP 被 Git 忽略。
 
 ## 最少需要读的文件
 
-50 题试跑状态：Qwen4-Max 原计划完成 199/200 个成功输出，`mathvista-704/shuffled` 两次 HTTP 400。Qwen3.7 在共同 49 题、四条件计划完成 196/196 成功输出。共同 49 题条件准确率 Qwen4 为 43/49、35/49、35/49、36/49；Qwen3.7 为 44/49、33/49、31/49、44/49（原图、无图、白图、打乱图）。共同题随机猜测期望 24.5%，无图成绩高于此基线，原因待独立逐题复核。完整比较见 `artifacts/qwen4-qwen37-common49-final/`，分析见 `artifacts/qwen37-and-common49-analysis.md`。累计 registry 为 741 attempts、739 API successes、738 valid options、487,544 tokens。数据不能推广成完整 MathVista 成绩或总体模型排名。
+50 题试跑状态：Qwen4-Max 原计划 200 个 trial 位置有 199 个有效回包，`mathvista-704/shuffled` 两次 HTTP 400。Qwen3.7 在共同 49 题、四条件计划完成 196/196 成功输出。共同 49 题条件准确率 Qwen4 为 43/49、35/49、35/49、36/49；Qwen3.7 为 44/49、33/49、31/49、44/49（原图、无图、白图、打乱图）。共同题随机猜测期望 24.5%，无图成绩高于此基线，原因待独立逐题复核。完整比较见 `artifacts/qwen4-qwen37-common49-final/`，分析见 `artifacts/qwen37-and-common49-analysis.md`。累计 registry 为 741 attempts、739 API successes、738 valid options、487,544 tokens。数据不能推广成完整 MathVista 成绩或总体模型排名。
 
-排除 704 后的 Qwen3.7 计划已冻结：`runs/qwen37-mathvista-4condition-49-ex704-v1`，49 题、196 trial、plan_id `2e97c79692c61f8379d2ee4e1017cd037e680a4b6675743319bdc660f2e8198a`，零执行。与 Qwen4 共同题集一致，未来 compare 命令见 `docs/MATHVISTA-PILOT-50.md`。无图高分分析见 `docs/NO-IMAGE-RESULTS-INTERPRETATION.md`，50 题按选项数计算的均匀随机正确期望约 24.4%，文字题干充分性是待复核解释，未证实记忆/泄漏。
+排除 704 后的 Qwen3.7 计划：`runs/qwen37-mathvista-4condition-49-ex704-v1`，49 题、196 trial，已全部完成。`docs/MATHVISTA-PILOT-50.md` 有共同集比较命令。无图高分分析见 `docs/NO-IMAGE-RESULTS-INTERPRETATION.md`，原 50 题按选项数计算均匀随机正确期望约 24.4%，共同 49 题约 24.5%。文字题干充分性是待复核解释，未证实记忆/泄漏。
+
+方法文献核查见 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`。MathVerse 2024 已对题目文本信息与视觉信息做多版本控制，且报告有模型无图得分更高。因此当前设计仍适合作为 MathVista pilot 的图像输入消融，但不能单独叫“是否读图”的充分测量。下一步先对共同 49 题盲于模型输出复核题干/选项是否能唯一解答，再按文字充分/图像必要/不确定分类分析配对分数。还需给 FunctionQA 和 puzzle 等少数题型补覆盖或收窄研究范围。DynaMath 2025 的可编程图像数值变体可作后续数学反事实设计参考。
 
 1. AGENTS.md：用户约束、调用分工、学校写作要求。
 2. WORKS.md：完整阶段记录、工作范围、已知问题、下一阶段顺序。

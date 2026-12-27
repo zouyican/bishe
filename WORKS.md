@@ -227,3 +227,10 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - 共同题按选项数均匀猜测期望是 12/49，即 24.5%。两模型无图准确率是 71.4% 与 67.3%，需要题干充分性逐题复核。样本含 41 道 geometry diagram，不能据此推广到均衡题型或所有视觉数学题。
 - 解释材料已写入 `artifacts/qwen37-and-common49-analysis.md`。提出的文字条件充分、题型构成、常见定理/选项和公开数据暴露可能都是待验证解释。image_required 复核标签目前仍未填写。
 - 当前 registry 累计 741 次尝试、739 次 API 成功、738 次有效选项、487,544 Token。历史 1 次截断仍单列，两个 HTTP 400 尝试均为 mathvista-704/shuffled。模型真实调用由用户启动。
+
+## 相关方法文献核查
+
+- 已核对 MathVerse（ECCV 2024，arXiv:2403.14624）论文全文。该工作把同题分成 Text-dominant、Text-lite、Text-only、Vision-intensive、Vision-dominant、Vision-only 等版本，明确讨论图像多余文字、必要条件和模型无图分数更高的现象。当前 no_image 条件是有效的 benchmark 题面消融，但不能作为“模型读图能力”的充分测量，也不能单独支撑创新性。
+- 已核对 DynaMath（ICLR 2025，arXiv:2411.00836），其通过程序化生成视觉数值/函数变化的多版本题来测稳健性，可借鉴在本项目构造数学有效且答案随图变化的反事实题时使用程序验证。
+- 已核对 MathVista（ICLR 2024，arXiv:2310.02255）与 Vision Language Models are blind（arXiv:2407.06581）。它们提醒总分会混合图像必要性与其他数学/知识因素，视觉识别能力也应与数学推理解耦。
+- 新增 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`，给出当前方法边界、题干充分性盲审规则、分层报告和后续改进路径。项目方向可继续，但需将 49 题定位为 pilot，并避免把原题无图/4×4 打乱包装成模型内部视觉能力证明。
