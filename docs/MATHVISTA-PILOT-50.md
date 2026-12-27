@@ -15,14 +15,14 @@
 
 | 模型 | 目录 | Plan ID | 状态 |
 |---|---|---|---|
-| Qwen4-Max | `runs/qwen4-mathvista-4condition-50-v1` | `a5e7ab08d085146e440fbeb9a3cfd11338c7bc18b953e2a0c6766a24dc368cdd` | 已请求 25 次，24 次成功，175 个 trial 待运行 |
-| Qwen3.7-Plus | `runs/qwen37-mathvista-4condition-50-v1` | `d631cd891f48a315dcd8fb8e3452fffb71e72cb96cd550feafd5a326e436efd1` | 未启动 |
+| Qwen4-Max | `runs/qwen4-mathvista-4condition-50-v1` | `a5e7ab08d085146e440fbeb9a3cfd11338c7bc18b953e2a0c6766a24dc368cdd` | 已完成 199 个成功回包，`mathvista-704/shuffled` 两次 HTTP 400 |
+| Qwen3.7-Plus | `runs/qwen37-mathvista-4condition-49-ex704-v1` | `2e97c79692c61f8379d2ee4e1017cd037e680a4b6675743319bdc660f2e8198a` | 49 题/196 trial，未启动 |
 
-计划文件固定了模型配置、样本 ID、问题/选项映射、条件图片哈希、提示词和条件标签。两计划已验证样本与条件一致。真实模型调用由用户逐条明确启动。
+Qwen4 的原始 50 题结果完整保留。因 `mathvista-704` 的打乱图接口错误，Qwen3.7 计划和后续跨模型诊断比较使用两模型共同的 49 题，排除此题。49 题子集从 Qwen4 原计划的 ID 直接派生，来源与排除原因见 `data/mathvista-50-exclude-704-v2/provenance.json`。Qwen3.7 冻结文件包含模型配置、样本 ID、问题/选项映射、条件图片哈希、提示词和条件标签。
 
 ## 用户启动命令
 
-Qwen4-Max 第一次运行在 `mathvista-704` 的 shuffled 条件收到 HTTP 400 后停止。计划哈希和出错输入图像均通过本地校验。原始服务端响应正文没有保存，因此无法离线判断错误原因。重跑同一 Qwen4 命令会跳过已有成功记录和该错误记录，然后继续剩余 trial；不会自动重试失败项。若需重试 704，先检查服务商控制台，再显式添加 `--retry-errors`。完成 Qwen4 后再运行 Qwen3.7。不要改冻结计划中的文件。
+Qwen4-Max 计划已结束。后续运行 Qwen3.7 的 49 题排除计划，不再包含 mathvista-704。
 
 ```powershell
 cd D:\Projects\visual-math-eval
@@ -31,15 +31,23 @@ cd D:\Projects\visual-math-eval
 
 ```powershell
 cd D:\Projects\visual-math-eval
-.\.venv\Scripts\python.exe -m vme run runs\qwen37-mathvista-4condition-50-v1 --execute --max-new-calls 200
+.\.venv\Scripts\python.exe -m vme run runs\qwen37-mathvista-4condition-49-ex704-v1 --execute --max-new-calls 196
 ```
 
 运行结束后可分别生成报告：
 
 ```powershell
 .\.venv\Scripts\python.exe -m vme report runs\qwen4-mathvista-4condition-50-v1
-.\.venv\Scripts\python.exe -m vme report runs\qwen37-mathvista-4condition-50-v1
+.\.venv\Scripts\python.exe -m vme report runs\qwen37-mathvista-4condition-49-ex704-v1
 ```
+
+两模型均完成后，按共同 49 题进行对照，并另生成排除 MathVista 950 的勘误诊断视图：
+
+```powershell
+.\.venv\Scripts\python.exe -m vme compare runs\qwen4-mathvista-4condition-50-v1 runs\qwen37-mathvista-4condition-49-ex704-v1 --out artifacts\qwen4-qwen37-common49 --errata configs\errata-mathvista.json --exclude-item mathvista-704
+```
+
+该比较会在两个模型中对称排除 `mathvista-704`，并在诊断视图中再排除官方已记录问题题 `mathvista-950`。当前已用 Qwen3.7 的待运行结果做过离线预演，确认共同输入签名一致，没有发送模型请求。
 
 期望每目录有 200 条成功回包。若模型接口失败、记录用量不满足保护阈值或请求状态不明，程序会停下或保留待查记录。正常重跑命令会继续未完成请求并跳过已成功/失败项；失败项只有使用 `--retry-errors` 才会重试。
 

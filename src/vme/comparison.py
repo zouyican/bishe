@@ -9,21 +9,29 @@ from .reporting import csv_write, paired_bootstrap, variant
 from .storage import fingerprint, read_json, read_jsonl, write_json
 
 
-def input_signature(trials):
+def input_signature(trials, excluded_ids=()):
     # Inputs and reference mapping must agree, independent of model identity/run folder.
     fields = ("trial_id","item_id","dataset","condition","permutation","topic",
               "question","choices","option_order","correct_index","correct_content",
               "image_sha256","prompt")
-    return fingerprint([{k:t[k] for k in fields} for t in sorted(trials,key=lambda x:x["trial_id"])])
+    excluded_ids=set(excluded_ids)
+    return fingerprint([{k:t[k] for k in fields} for t in sorted(trials,key=lambda x:x["trial_id"])
+                        if t["item_id"] not in excluded_ids])
 
 
-def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
+def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None,
+                 exclude_item_ids: set[str] | None = None):
     if not run_dirs:
         raise ValueError("At least one run is required")
     policy=read_json(errata) if errata else {"entries":[],"policy":"No documented exclusions supplied."}
     excluded={entry["item_id"] for entry in policy["entries"]
               if entry.get("action")=="exclude_in_diagnostic_view"}
-    views=[("official",set()),("documented_exclusions",excluded)]
+    run_excluded=set(exclude_item_ids or ())
+    if run_excluded:
+        views=[("shared_items",run_excluded),
+               ("shared_items_documented_exclusions",run_excluded|excluded)]
+    else:
+        views=[("official",set()),("documented_exclusions",excluded)]
     run_data=[]
     common_signature=None
     common_protocol=None
@@ -33,7 +41,7 @@ def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
             raise ValueError("Review-purpose runs cannot be compared as capability evaluations")
         if policy.get("dataset") and any(t["dataset"]!=policy["dataset"] for t in trials):
             raise ValueError("Errata dataset does not match compared trials")
-        signature=input_signature(trials)
+        signature=input_signature(trials,run_excluded)
         cfg=manifest["model"]
         protocol={"system_prompt":manifest["system_prompt"],"size":manifest["size"],"grid":manifest["grid"],
                   "temperature":cfg.get("temperature",0),"max_tokens":cfg.get("max_tokens",128),
@@ -94,7 +102,8 @@ def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
                                 "content_equal_pairs":same,"pair_content_consistency":same/len(comparisons) if comparisons else None})
     result={"input_signature":common_signature,"protocol":common_protocol,
             "runs":[str(p.resolve()) for p in run_dirs],"errata":policy,
-            "excluded_item_ids":sorted(excluded),"accuracy":rows,"paired":pairs,"option_consistency":consistency,
+            "excluded_item_ids":sorted(excluded|run_excluded),"run_excluded_item_ids":sorted(run_excluded),
+            "accuracy":rows,"paired":pairs,"option_consistency":consistency,
             "notes":["Missing API results remain pending; they are never counted as zero-accuracy model results.",
                      "Official and diagnostic scores are distinct views; exclusions are documented, not reference corrections.",
                      "Same-family models provide a model/version comparison, not independent model-family evidence.",
@@ -109,6 +118,7 @@ def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
 
 def _render(path,result):
     labels={"original":"原图","no_image":"不发送图片","blank":"白图","shuffled":"切块打乱","counterfactual":"改图",
+            "shared_items":"共同样本","shared_items_documented_exclusions":"共同样本并排除已记录勘误",
             "original_permuted":"原图选项打乱","official":"官方标签口径","documented_exclusions":"排除已记录问题题目"}
     def table(headers,rows):
         return "<table><tr>"+"".join("<th>"+html.escape(h)+"</th>" for h in headers)+"</tr>"+"".join(

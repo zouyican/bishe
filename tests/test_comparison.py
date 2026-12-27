@@ -76,3 +76,31 @@ def test_successful_but_truncated_output_is_reported_separately(tmp_path):
     assert row["completed"]==1 and row["correct"]==0 and row["accuracy"]==0
     assert row["invalid_answers"]==1 and row["truncated_answers"]==1
     assert row["api_errors"]==0 and row["pending"]==1
+
+
+def test_shared_item_exclusion_allows_comparison_of_different_run_manifests(tmp_path):
+    data,first,second,cfg,m=make_runs(tmp_path)
+    excluded=m["selected_ids"][0]
+    import shutil
+    subset_dir=tmp_path/"subset-data"
+    shutil.copytree(data.parent,subset_dir)
+    subset=subset_dir/"items.jsonl"
+    selected=set(m["selected_ids"])-{excluded}
+    source=data.read_text(encoding="utf-8").splitlines()
+    subset.write_text("\n".join(line for line in source if __import__('json').loads(line)["id"] in selected)+"\n",encoding="utf-8")
+    third=tmp_path/"third"
+    make_plan(subset,cfg,third,limit=1,size=256,permutations=1,
+              conditions=("original","blank","shuffled"))
+    result=compare_runs([first,third],tmp_path/"shared-compare",exclude_item_ids={excluded})
+    assert result["run_excluded_item_ids"]==[excluded]
+    rows=[r for r in result["accuracy"] if r["dimension"]=="all" and r["view"]=="shared_items"]
+    assert all(r["planned"]==1 for r in rows)
+
+
+def test_shared_item_exclusion_still_checks_remaining_inputs(tmp_path):
+    data,first,second,cfg,m=make_runs(tmp_path)
+    different=tmp_path/"different"
+    make_plan(data,cfg,different,limit=2,seed=99,size=256,permutations=1,
+              conditions=("original","blank","shuffled"))
+    with pytest.raises(ValueError,match="inputs differ"):
+        compare_runs([first,different],tmp_path/"compare",exclude_item_ids={m["selected_ids"][0]})

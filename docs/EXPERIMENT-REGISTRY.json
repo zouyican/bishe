@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T05:40:18.685111+00:00",
+  "recorded_at_utc": "2026-12-27T06:23:29+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -137,7 +137,23 @@
       "total_tokens": 0,
       "latest_stop_reason": "not_started",
       "conditions": ["original", "no_image", "blank", "shuffled"],
-      "execution_note": "Prepared only; no-image condition omits image content from the API user message."
+      "execution_note": "Superseded before execution. Repeated HTTP 400 for mathvista-704 in the paired Qwen4 run led to a shared 49-item subset excluding that item."
+    },
+    {
+      "run_dir": "runs/qwen37-mathvista-4condition-49-ex704-v1",
+      "plan_id": "2e97c79692c61f8379d2ee4e1017cd037e680a4b6675743319bdc660f2e8198a",
+      "model": "qwen3.7-plus",
+      "n_items": 49,
+      "planned_trials": 196,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "conditions": ["original", "no_image", "blank", "shuffled"],
+      "excluded_ids": ["mathvista-704"],
+      "execution_note": "Prepared only. Selected IDs exactly match the Qwen4 50-item plan after excluding mathvista-704."
     }
   ],
   "totals": {
@@ -163,5 +179,5 @@
   ],
   "public_counterfactual_trials_executed": 0,
   "independent_image_necessity_review_completed": false,
-  "new_model_calls_during_checkpoint": 176
+  "new_model_calls_during_checkpoint": 0
 }

@@ -209,3 +209,11 @@
 Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回包，1 个独立 trial 仍为 HTTP 400。该 trial `mathvista-704/shuffled` 被尝试两次，因此该 run 有 201 条尝试记录。最终准确率为原图 43/50、无图 35/50、白图 36/50、打乱图 36/49。配对下降为 16.0、14.0、14.29 个百分点。完整分析见 `artifacts/qwen4-mathvista-4condition-50-analysis.md`。
 来源分组只作描述性线索：Geometry3K 原图 10/10、无图 3/10、白图 4/10、打乱图 5/10；GeoQA+ 四条件均 14/14。`mathvista-704` 题干是 “Which two puzzle pieces form the larger square?”，官方答案为 `1 & 3`，原图/无图答错、白图答对，打乱图两次 HTTP 400。不能把该错误当成模型答错。
 登记累计修正为 545 次尝试、543 次 API 成功、542 个有效选项、370,659 Token；Qwen3.7 计划仍为 0 次。无助手发起的真实调用。
+
+## 排除 mathvista-704 后的跨模型计划
+
+- 49 题子集 `data/mathvista-50-exclude-704-v2/` 是从 Qwen4 原冻结 ID 派生，单独排除重复 HTTP 400 题 704。题图和来源数据保留，validate 有效，并有 49 行待填写的图像必要性复核表。
+- Qwen3.7-Plus 新冻结计划 `runs/qwen37-mathvista-4condition-49-ex704-v1` 共 49×4=196 trial，seed 与 Qwen4 计划相同。selected IDs 与 Qwen4 的 50 项去除 704 后严格一致。plan_id 已在 registry 登记，尚未执行。
+- `vme compare` 增加 `--exclude-item`，可在输入签名比对前按 ID 对称剔除 704，并保留 MathVista 950 的官方/勘误双口径。已完成离线预演，无 API 调用。
+- 无图高正确率的内部分析见 `docs/NO-IMAGE-RESULTS-INTERPRETATION.md`。按每题选项数，无图均匀随机猜测期望为 24.4%，实测 70%。这值得做盲于模型输出的题干充分性复核；目前它仍是待解释现象，不是记忆或泄漏证据。
+- 全套 pytest 47 passed，114 个第三方弃用警告；49 题排除数据集校验有效。

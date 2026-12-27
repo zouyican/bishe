@@ -72,6 +72,7 @@ def parser():
     x.add_argument("run_dirs", nargs="+", type=Path)
     x.add_argument("--out", type=Path, required=True)
     x.add_argument("--errata", type=Path)
+    x.add_argument("--exclude-item", nargs="*", default=[])
     sub.add_parser("budget", help="Show project-wide conservative request reservations")
     return p
 
@@ -128,7 +129,7 @@ def main(argv=None):
                 export_review(args.run_dir)
         elif args.command == "compare":
             from .comparison import compare_runs
-            result=compare_runs(args.run_dirs,args.out,args.errata)
+            result=compare_runs(args.run_dirs,args.out,args.errata,set(args.exclude_item))
             print(json.dumps({"runs":len(result["runs"]),"excluded_item_ids":result["excluded_item_ids"],
                               "report":str(args.out/"comparison.html"),"api_requests":0},ensure_ascii=False,indent=2))
         elif args.command == "prepare-review":
