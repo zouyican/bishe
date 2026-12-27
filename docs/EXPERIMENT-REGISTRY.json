@@ -272,8 +272,8 @@
       "planned_trials": 924,
       "attempts": 924,
       "api_successes": 924,
-      "valid_option_outputs": 924,
-      "invalid_outputs": 0,
+      "valid_option_outputs": 922,
+      "invalid_outputs": 2,
       "total_tokens": 548873,
       "latest_stop_reason": "completed",
       "conditions": [
@@ -283,7 +283,7 @@
         "shuffled"
       ],
       "skipped_conditions_by_item": 16,
-      "execution_note": "User-started and completed. 924/924 API responses were valid option outputs."
+      "execution_note": "User-started and completed. 924/924 API responses succeeded; 922 parsed valid options and 2 outputs were truncated/invalid, counted wrong in the combined analysis."
     },
     {
       "run_dir": "runs/qwen37-mathvista-allmissing-v3",
@@ -293,8 +293,8 @@
       "planned_trials": 924,
       "attempts": 924,
       "api_successes": 924,
-      "valid_option_outputs": 924,
-      "invalid_outputs": 0,
+      "valid_option_outputs": 902,
+      "invalid_outputs": 22,
       "total_tokens": 540867,
       "latest_stop_reason": "completed",
       "conditions": [
@@ -304,14 +304,14 @@
         "shuffled"
       ],
       "skipped_conditions_by_item": 16,
-      "execution_note": "User-started and completed. 924/924 API responses were valid option outputs."
+      "execution_note": "User-started and completed. 924/924 API responses succeeded; 902 parsed valid options and 22 outputs were truncated/invalid, counted wrong in the combined analysis."
     }
   ],
   "totals": {
     "attempts": 2589,
     "api_successes": 2587,
-    "valid_option_outputs": 2586,
-    "invalid_outputs": 1,
+    "valid_option_outputs": 2562,
+    "invalid_outputs": 25,
     "total_tokens": 1577284
   },
   "budget": {
@@ -330,5 +330,6 @@
   ],
   "public_counterfactual_trials_executed": 0,
   "independent_image_necessity_review_completed": false,
-  "new_model_calls_during_checkpoint": 1848
+  "new_model_calls_during_checkpoint": 1848,
+  "analysis_note": "Full combined analysis is in artifacts/mathvista-full-combined-analysis.md. Primary scope: 292 MathVista candidate items after excluding mathvista-704, four conditions, two models, 2,336 de-duplicated item-condition records. Invalid/truncated outputs are counted wrong; 950 is retained officially and also reported in a diagnostic exclusion view."
 }
