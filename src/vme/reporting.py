@@ -69,7 +69,7 @@ def report(out: Path):
             "invalid_answers": sum(r.get("predicted_index") is None for r in completed),
             "correct": k, "accuracy": k/n if n else None, "ci95_low": lo, "ci95_high": hi})
     paired = []
-    for condition in ("blank", "shuffled", "counterfactual"):
+    for condition in ("no_image", "blank", "shuffled", "counterfactual"):
         targets = {t["item_id"]:t for t in joined if t["condition"] == condition}
         for dim in ("all", "dataset", "topic", "difficulty", "image_required"):
             values = ["all"] if dim == "all" else sorted({str(t.get(dim, "unknown")) for t in targets.values()})
@@ -127,6 +127,8 @@ def report(out: Path):
                 category = "old_answer_after_counterfactual"
             elif t["condition"] == "blank" and t["correct"]:
                 category = "blank_correct_requires_interpretation"
+            elif t["condition"] == "no_image" and t["correct"]:
+                category = "no_image_correct_requires_interpretation"
             elif t["condition"] == "shuffled" and t["correct"]:
                 category = "shuffled_correct_requires_interpretation"
             elif t["permutation"] and b["status"] == "ok" and t.get("predicted_content") != b.get("predicted_content"):

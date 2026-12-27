@@ -49,7 +49,7 @@ class MockModel:
     def __init__(self, cfg: dict):
         self.cfg = cfg
 
-    def predict(self, *, system: str, prompt: str, image: Path, choices: list[str]):
+    def predict(self, *, system: str, prompt: str, image: Path | None, choices: list[str]):
         mode = self.cfg.get("mock_mode", "position_a")
         index = min(range(len(choices)), key=lambda i: choices[i]) if mode == "content_fixed" else 0
         return {"text": json.dumps({"answer": chr(65+index)}), "usage": {},
@@ -67,14 +67,17 @@ class OpenAICompatible:
         # No automatic retries: a timed-out request can still have been billed.
         self.session.mount("https://", requests.adapters.HTTPAdapter(max_retries=0))
 
-    def predict(self, *, system: str, prompt: str, image: Path, choices: list[str]):
+    def predict(self, *, system: str, prompt: str, image: Path | None, choices: list[str]):
         cfg = self.cfg
-        encoded = base64.b64encode(image.read_bytes()).decode("ascii")
+        content = []
+        if image is not None:
+            encoded = base64.b64encode(image.read_bytes()).decode("ascii")
+            content.append({"type": "image_url", "image_url": {"url": "data:image/png;base64,"+encoded}})
+        content.append({"type": "text", "text": prompt})
         payload = {"model": cfg["model"], "temperature": cfg.get("temperature", 0),
             "max_tokens": cfg.get("max_tokens", 128),
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/png;base64,"+encoded}},
-                {"type": "text", "text": prompt}]}], **cfg.get("extra_body", {})}
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
+            **cfg.get("extra_body", {})}
         try:
             r = self.session.post(cfg["base_url"].rstrip("/")+"/chat/completions",
                 headers={"Authorization": "Bearer "+self.key, "Content-Type": "application/json"},

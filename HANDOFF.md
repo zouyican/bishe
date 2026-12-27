@@ -1,6 +1,6 @@
 # 新会话交接
 
-更新：2026-12-27。代码首版已提交，开题技术准备中新增 MathVista 293 题候选数据版本。继续暂停模型实验。
+更新：2026-12-27。开题技术准备中新增 MathVista 293 题候选集和两模型各 50 题的四条件试跑计划。真实请求由用户启动。
 
 ## 30 秒了解状态
 
@@ -16,6 +16,8 @@
 2026-12-27 状态补充：新增技术材料见 `docs/OPENING-TECHNICAL-EVIDENCE.md` 和 `docs/BULK-EVALUATION-RESEARCH-SCOPE.md`。MathVista 候选数据位于 `data/mathvista-math-targeted-293-v1/`，293 题、来源/图像哈希齐全，带空白复核表但 image_required 尚未复核。离线 pytest 为 44 passed，114 个第三方弃用警告；数据 validate 有效，audit 的严格纯数字排序基线适用于 96 题、空白图重复输入组为 0。MathVerse 已有图表理解研究和 text-only 条件，不得声称该方向首次；其数据许可与图片尚未核实。两款 Qwen 已各生成 879 trial、三条件的新计划，计划 ID 与零执行数写入实验登记。当前两份计划尚不能完整执行，配置保留单批、项目累计预留和 Token 上限。历史请求仍为 344，86 元为预留金额。无真实或 mock 模型调用。代码/文档提交 `bd55c4d`、`ff46389` 在本地，尚未推送。数据/运行/来源 ZIP 被 Git 忽略。
 
 ## 最少需要读的文件
+
+50 题试跑状态：新增 `docs/MATHVISTA-PILOT-50.md`。计划数据是从 293 题 MathVista 候选集按 seed 2027 抽取的相同 50 题。Qwen4-Max 和 Qwen3.7-Plus 各 200 trials，条件含原图、无图（不发图像字段）、白图、4×4 打乱图。plan_id 与 0 执行数已登记。新增无图 API 内容构造、计划哈希校验和报告显示。离线 pytest 45 passed；293 题数据 validate 有效。没有新增真实模型请求。
 
 1. AGENTS.md：用户约束、调用分工、学校写作要求。
 2. WORKS.md：完整阶段记录、工作范围、已知问题、下一阶段顺序。

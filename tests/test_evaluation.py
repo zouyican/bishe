@@ -206,6 +206,42 @@ def test_client_payload_never_contains_reference_answer(tmp_path,monkeypatch):
     assert client.predict(system="system",prompt="question",image=im,choices=["3","4"])["resolved_model"]=="vision-version"
 
 
+def test_no_image_condition_sends_text_without_image_and_exports_report(tmp_path,demo,mock,monkeypatch):
+    out=tmp_path/"no-image-run"
+    manifest=make_plan(demo,mock,out,limit=1,permutations=0,
+                       conditions=("original","no_image","blank","shuffled"),size=256)
+    _,trials=verify_plan(out)
+    no_image=next(t for t in trials if t["condition"]=="no_image")
+    assert manifest["n_trials"]==4
+    assert no_image["image"] is None and no_image["image_sha256"] is None
+
+    monkeypatch.setenv("TEST_VISION_KEY","secret")
+    client=OpenAICompatible({"api_key_env":"TEST_VISION_KEY","base_url":"https://example.com/v1",
+                            "model":"vision","temperature":0,"max_tokens":128})
+    class Response:
+        status_code=200
+        def json(self):return {"choices":[{"message":{"content":'{"answer":"A"}'},"finish_reason":"stop"}],"usage":{}}
+    def post(url,**kwargs):
+        payload=kwargs["json"]
+        assert payload["messages"][1]["content"]==[{"type":"text","text":"prompt"}]
+        return Response()
+    monkeypatch.setattr(client.session,"post",post)
+    assert client.predict(system="system",prompt="prompt",image=None,choices=["3","4"])["text"]=='{"answer":"A"}'
+
+    seen_images=[]
+    class Fake:
+        def predict(self,**kwargs):
+            seen_images.append(kwargs["image"])
+            return {"text":'{"answer":"A"}',"usage":{}}
+    monkeypatch.setattr("vme.runner.get_model",lambda _:Fake())
+    run(out,tmp_path,progress=lambda _:None)
+    assert seen_images.count(None)==1
+    summary=report(out)
+    assert summary["planned_trials"]==4 and summary["completed_trials"]==4
+    html=(out/"reports/report.html").read_text(encoding="utf-8")
+    assert "无图（仅文字）" in html and "本条件仅发送题干和选项" in html
+
+
 def test_paired_metrics_use_common_items_and_new_answers(tmp_path,demo,mock):
     out=plan(tmp_path,demo,mock,permutations=0)
     _,trials=verify_plan(out)

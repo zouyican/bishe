@@ -98,7 +98,8 @@ def run(out: Path, project: Path, *, execute: bool = False, retry_errors: bool =
                       "at": utcnow(), "mock": not real, "reserved_cny": reserve}
             try:
                 response = client.predict(system=manifest["system_prompt"], prompt=trial["prompt"],
-                    image=out/trial["image"], choices=trial["choices"])
+                                          image=out/trial["image"] if trial["image"] else None,
+                                          choices=trial["choices"])
                 index, mode = parse_answer(response["text"], len(trial["choices"]))
                 # Truncation is not accepted as a valid answer even if a partial string resembles one.
                 if response.get("finish_reason") == "length":

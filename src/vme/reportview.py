@@ -5,7 +5,7 @@ import base64
 import html
 from pathlib import Path
 
-LABELS = {"original":"原图","blank":"空白图","shuffled":"切块打乱",
+LABELS = {"original":"原图","no_image":"无图（仅文字）","blank":"白图","shuffled":"切块打乱",
           "counterfactual":"改图（新答案）","original_permuted":"原图＋选项打乱",
           "function":"函数","geometry":"几何（原数据未细分）","plane_geometry":"平面几何","solid_geometry":"立体几何",
           "easy":"简单","unknown":"未标注","True":"需要图像","None":"尚未判断"}
@@ -38,7 +38,7 @@ def render_report(path: Path, summary, accuracy, paired, positions, cases, joine
     def accuracy_card(key):
         r = by_variant.get(key,{})
         return f'<div class="metric"><span>{esc(label(key))}</span><strong>{percent(r.get("accuracy"))}</strong><small>{r.get("correct",0)} / {r.get("completed",0)} 答对 · 计划 {r.get("planned",0)}</small></div>'
-    metrics = ''.join(accuracy_card(k) for k in ("original","blank","shuffled","counterfactual","original_permuted"))
+    metrics = ''.join(accuracy_card(k) for k in ("original","no_image","blank","shuffled","counterfactual","original_permuted"))
     bars = ''.join(
         f'<div class="barrow"><span>{esc(label(r["variant"]))}</span><div class="track"><i style="width:{100*(r["accuracy"] or 0):.2f}%"></i></div><b>{percent(r["accuracy"])}</b></div>'
         for r in overall)
@@ -58,18 +58,21 @@ def render_report(path: Path, summary, accuracy, paired, positions, cases, joine
         rows = [t for t in joined if t["item_id"]==uid]
         original = next(t for t in rows if t["condition"]=="original" and not t["permutation"])
         panels = []
-        for condition in ("original","blank","shuffled","counterfactual"):
+        for condition in ("original","no_image","blank","shuffled","counterfactual"):
             t = next((t for t in rows if t["condition"]==condition and not t["permutation"]),None)
             if t is None:
                 continue
-            image_path = path.parent.parent/t["image"]
-            image = "data:image/png;base64,"+base64.b64encode(image_path.read_bytes()).decode("ascii")
+            image = ""
+            if t["image"] is not None:
+                image_path = path.parent.parent/t["image"]
+                image = "data:image/png;base64,"+base64.b64encode(image_path.read_bytes()).decode("ascii")
             status = "待运行" if t["status"]=="pending" else "接口错误" if t["status"]=="error" else (
                 "正确" if t["correct"] else "无效答案" if t.get("predicted_index") is None else "错误")
             tone = "pass" if t.get("correct") else "pending" if t["status"]=="pending" else "fail"
             answer = t.get("predicted_content")
             answer_display = "尚无" if answer is None else answer
-            panels.append(f'<div class="panel"><h4>{esc(label(condition))}</h4><img loading="lazy" src="{image}" alt="{esc(label(condition))}"><p>正确答案：<b>{esc(t["correct_content"])}</b></p><p>模型回答：<b>{esc(answer_display)}</b> <span class="{tone}">{status}</span></p></div>')
+            image_markup = f'<img loading="lazy" src="{image}" alt="{esc(label(condition))}">' if image else '<p class="muted">本条件仅发送题干和选项</p>'
+            panels.append(f'<div class="panel"><h4>{esc(label(condition))}</h4>{image_markup}<p>正确答案：<b>{esc(t["correct_content"])}</b></p><p>模型回答：<b>{esc(answer_display)}</b> <span class="{tone}">{status}</span></p></div>')
         permutation_rows = []
         for t in sorted([t for t in rows if t["permutation"]],key=lambda t:t["permutation"]):
             answer_index = t.get("predicted_index")

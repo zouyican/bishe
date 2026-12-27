@@ -71,7 +71,7 @@ def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
                                      "api_errors":sum(results.get(t["trial_id"],{}).get("status")=="error" for t in selected),
                                      "pending":sum(t["trial_id"] not in results for t in selected),
                                      "accuracy":correct/len(done) if done else None})
-            for cond in ("blank","shuffled","counterfactual"):
+            for cond in ("no_image","blank","shuffled","counterfactual"):
                 targets=[t for t in ts if t["condition"]==cond and not t["permutation"]]
                 if not targets:continue
                 done=[t for t in targets if results.get(t["trial_id"],{}).get("status")=="ok" and
@@ -108,7 +108,7 @@ def compare_runs(run_dirs: list[Path], out: Path, errata: Path | None = None):
 
 
 def _render(path,result):
-    labels={"original":"原图","blank":"空白图","shuffled":"切块打乱","counterfactual":"改图",
+    labels={"original":"原图","no_image":"不发送图片","blank":"白图","shuffled":"切块打乱","counterfactual":"改图",
             "original_permuted":"原图选项打乱","official":"官方标签口径","documented_exclusions":"排除已记录问题题目"}
     def table(headers,rows):
         return "<table><tr>"+"".join("<th>"+html.escape(h)+"</th>" for h in headers)+"</tr>"+"".join(
