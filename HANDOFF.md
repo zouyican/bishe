@@ -25,6 +25,8 @@
 
 共同 49 题文本充分性复核表已准备在 `data/mathvista-50-exclude-704-v2/text-only-sufficiency-review.csv`。仅含题干、选项和来源，没有答案与模型回包。Provenance 有哈希。复核完成后再关联结果。
 
+该表现有一版明确标记 `assistant_provisional_nonblind` 的辅助数学初审：文字充分 19、需要图像 25、不确定 5。因助手此前看过逐题模型结果，这不是盲审或最终标签。下一步应由独立复核者检查依据和不确定项，再与模型正确性配对分析。
+
 1. AGENTS.md：用户约束、调用分工、学校写作要求。
 2. WORKS.md：完整阶段记录、工作范围、已知问题、下一阶段顺序。
 3. docs/EXPERIMENT-REGISTRY.json：机器可读实验登记快照。
