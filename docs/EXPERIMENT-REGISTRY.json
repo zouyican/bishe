@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T05:10:12+00:00",
+  "recorded_at_utc": "2026-12-27T05:40:18.685111+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -115,14 +115,14 @@
       "model": "qwen4-max",
       "n_items": 50,
       "planned_trials": 200,
-      "attempts": 25,
-      "api_successes": 24,
-      "valid_option_outputs": 24,
+      "attempts": 201,
+      "api_successes": 199,
+      "valid_option_outputs": 199,
       "invalid_outputs": 0,
-      "total_tokens": 12967,
-      "latest_stop_reason": "api_error",
+      "total_tokens": 120726,
+      "latest_stop_reason": "pending_or_failed_trials",
       "conditions": ["original", "no_image", "blank", "shuffled"],
-      "execution_note": "User-started. 24 successful calls, one HTTP 400 on mathvista-704 shuffled, 175 trials pending. The response body was omitted by the client. The failed trial is not automatically retried."
+      "execution_note": "User-started and completed. 199 successful calls, one unique failed trial (mathvista-704 shuffled) attempted twice with HTTP 400. The response body was omitted by the client."
     },
     {
       "run_dir": "runs/qwen37-mathvista-4condition-50-v1",
@@ -141,15 +141,15 @@
     }
   ],
   "totals": {
-    "attempts": 369,
-    "api_successes": 368,
-    "valid_option_outputs": 367,
+    "attempts": 545,
+    "api_successes": 543,
+    "valid_option_outputs": 542,
     "invalid_outputs": 1,
-    "total_tokens": 262900
+    "total_tokens": 370659
   },
   "budget": {
-    "ledger_entries": 369,
-    "reserved_cny": 86.75,
+    "ledger_entries": 545,
+    "reserved_cny": 92.03,
     "reserved_cny_is_actual_bill": false,
     "paygo_qwen37_estimated_cny": 0.119136,
     "provider_current_balance_checked": false
@@ -163,5 +163,5 @@
   ],
   "public_counterfactual_trials_executed": 0,
   "independent_image_necessity_review_completed": false,
-  "new_model_calls_during_checkpoint": 25
+  "new_model_calls_during_checkpoint": 176
 }

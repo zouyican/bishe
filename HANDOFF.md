@@ -17,7 +17,7 @@
 
 ## 最少需要读的文件
 
-50 题试跑状态：用户已启动 Qwen4-Max 计划，25 次请求中 24 次成功，mathvista-704/shuffled 收到 HTTP 400，175 个 trial 待运行。结果正文未存，错误原因未知，不自动重试。按同一命令继续会跳过已有错误项并运行其余请求；重试 704 需显式 `--retry-errors`。Qwen3.7 计划尚未启动。登记累计历史 369 attempts、368 API successes、367 valid options、262,900 tokens。四条件目前不平衡，勿解释部分准确率。无图只发送题干/选项，白图仍发送白色图片。
+50 题试跑状态：Qwen4-Max 计划已完成 200 个计划位置，199 个成功回包。`mathvista-704/shuffled` 两次 HTTP 400，因重复尝试所以 run 共 201 条 attempts。该题题干是 “Which two puzzle pieces form the larger square?”，答案为 `1 & 3`。原图和无图答错，白图答对，打乱图没有答案，不能把 HTTP 错误计作模型答错。总体为原图 43/50、无图 35/50、白图 36/50、打乱图 36/49。完整分析在 `artifacts/qwen4-mathvista-4condition-50-analysis.md`。Qwen3.7 计划尚未启动。登记累计 545 attempts、543 API successes、542 valid options、370,659 tokens。无图只发送题干/选项，白图仍发送白色图片。
 
 1. AGENTS.md：用户约束、调用分工、学校写作要求。
 2. WORKS.md：完整阶段记录、工作范围、已知问题、下一阶段顺序。
