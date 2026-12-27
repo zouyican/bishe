@@ -236,3 +236,11 @@ Qwen4-Max 50 题计划现已完成全部 200 个计划位置，199 个成功回�
 - 新增 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`，给出当前方法边界、题干充分性盲审规则、分层报告和后续改进路径。项目方向可继续，但需将 49 题定位为 pilot，并避免把原题无图/4×4 打乱包装成模型内部视觉能力证明。
 - 已为共同 49 题准备 `data/mathvista-50-exclude-704-v2/text-only-independent-review-packet.csv`。复核包只有原题干、选项和来源，不含官方答案或模型输出，并在 provenance 记录 SHA-256。另表 `text-only-sufficiency-review.csv` 只保存非盲辅助初审结果。
 - 已基于题干和标准数学规则填写一版辅助初审，分布是文字充分 19、需要图像 25、文字判断不确定 5。复核者在此对话先前看过结果，因此这些明确是非盲、非独立 provisional 标签，不能作为结论。CSV 中逐题记录证据、替代解读和信心，下一步需独立审核后再合并预测结果。
+
+## 新增 50 道独立题实验计划
+
+- 按用户要求跳过独立文字充分性复核，保留已完成的 49 题试跑，不据非盲辅助标签改写历史结论。
+- 从 293 题候选池中移除第一批 Qwen4 计划的全部 50 个 ID，剩余池 243 题；固定 seed 2028 选出新 50 题。新 ID 与第一批 50 题无重合。
+- Qwen4-Max 与 Qwen3.7-Plus 各冻结 200 trials，条件为原图/无图/白图/4×4 打乱图各 50 次。Plan ID 见 `docs/EXPERIMENT-REGISTRY.json`，运行命令见 `docs/MATHVISTA-NEXT50.md`。
+- 新批次来源构成为 UniGeo 13、Geometry3K 13、GeoQA+ 10、IQTest 5、FunctionQA 3、IconQA 2、GEOS 2、PaperQA 1、TheoremQA 1；context 含 38 道 geometry diagram、5 道 puzzle test、3 道 function plot、2 道 abstract scene、1 道 line plot、1 道 scientific figure。两批合并后可分析 99 个不同题目，但几何题占比仍高。
+- 以上均为冻结计划，真实 API 请求尚未执行。本轮没有助手发起模型调用。registry 历史累计不变。

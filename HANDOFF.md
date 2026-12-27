@@ -23,6 +23,8 @@
 
 方法文献核查见 `docs/RELATED-WORK-AND-METHOD-REVIEW.md`。MathVerse 2024 已对题目文本信息与视觉信息做多版本控制，且报告有模型无图得分更高。因此当前设计仍适合作为 MathVista pilot 的图像输入消融，但不能单独叫“是否读图”的充分测量。下一步先对共同 49 题盲于模型输出复核题干/选项是否能唯一解答，再按文字充分/图像必要/不确定分类分析配对分数。还需给 FunctionQA 和 puzzle 等少数题型补覆盖或收窄研究范围。DynaMath 2025 的可编程图像数值变体可作后续数学反事实设计参考。
 
+用户要求跳过独立文字充分性复核，继续增加实测题量。已从 293 题候选池去除第一批 50 个 ID，并固定 seed 2028 选出下一批 50 个新题。Qwen4/Qwen3.7 各 200 trials，四条件，命令见 `docs/MATHVISTA-NEXT50.md`。Plan IDs 登记在 registry，执行数均为 0。完成后两批共 99 个不同 ID；题型仍偏向几何，解释时需按实际分布限定结论。
+
 共同 49 题真正不含答案与模型结果的独立复核包在 `data/mathvista-50-exclude-704-v2/text-only-independent-review-packet.csv`，provenance 有哈希。已填的 `text-only-sufficiency-review.csv` 是非盲辅助初审，不可当作独立标注。
 
 该表现有一版明确标记 `assistant_provisional_nonblind` 的辅助数学初审：文字充分 19、需要图像 25、不确定 5。因助手此前看过逐题模型结果，这不是盲审或最终标签。下一步应由独立复核者检查依据和不确定项，再与模型正确性配对分析。

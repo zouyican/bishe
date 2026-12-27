@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-27T06:41:17+00:00",
+  "recorded_at_utc": "2026-12-27T07:42:43+00:00",
   "purpose": "Internal phase checkpoint; not a thesis or official benchmark result.",
   "stage": "Working evaluation prototype and preliminary two-model single-benchmark pilot",
   "runs": [
@@ -154,6 +154,38 @@
       "conditions": ["original", "no_image", "blank", "shuffled"],
       "excluded_ids": ["mathvista-704"],
       "execution_note": "User-started and completed. Selected IDs exactly match the Qwen4 50-item plan after excluding mathvista-704. 196/196 API responses were valid option outputs."
+    },
+    {
+      "run_dir": "runs/qwen4-mathvista-4condition-next50-v1",
+      "plan_id": "b508de77e2a1966a1552f6e5c2c6dfba5e686696706c280e8e8634d89b8df6da",
+      "model": "qwen4-max",
+      "n_items": 50,
+      "planned_trials": 200,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "conditions": ["original", "no_image", "blank", "shuffled"],
+      "excluded_prior_batch_ids": 50,
+      "execution_note": "Prepared only. Fixed seed 2028 from the 243-item pool after removing all first-batch IDs."
+    },
+    {
+      "run_dir": "runs/qwen37-mathvista-4condition-next50-v1",
+      "plan_id": "74d5ae260f106a6d5a99d72c9c27e7e80cba5bd8ddc9888486fce6e18cc2e6a5",
+      "model": "qwen3.7-plus",
+      "n_items": 50,
+      "planned_trials": 200,
+      "attempts": 0,
+      "api_successes": 0,
+      "valid_option_outputs": 0,
+      "invalid_outputs": 0,
+      "total_tokens": 0,
+      "latest_stop_reason": "not_started",
+      "conditions": ["original", "no_image", "blank", "shuffled"],
+      "excluded_prior_batch_ids": 50,
+      "execution_note": "Prepared only. Selected IDs exactly match the Qwen4 next50 plan and do not overlap the first batch."
     }
   ],
   "totals": {
