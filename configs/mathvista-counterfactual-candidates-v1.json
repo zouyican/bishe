@@ -1,0 +1,62 @@
+{
+  "version": "mathvista-counterfactual-candidates-v1",
+  "status": "offline_provisional_candidates_only",
+  "dataset": "data/mathvista-math-targeted-293-v1/items.jsonl",
+  "scope": {
+    "candidate_items": 293,
+    "excluded_from_current_scope": ["mathvista-704"],
+    "primary_items": 292,
+    "model_calls_performed": 0
+  },
+  "selection_basis": [
+    "source_metadata.context",
+    "question wording and options",
+    "contact sheets in artifacts/mathvista-full293-readiness",
+    "image hash clusters"
+  ],
+  "shared_image_clusters_to_treat_as_one_unit": [
+    ["mathvista-23", "mathvista-430"],
+    ["mathvista-154", "mathvista-224", "mathvista-950"],
+    ["mathvista-223", "mathvista-296"]
+  ],
+  "scheme_one_no_option": {
+    "description": "Keep question text and choices fixed; change a visual parameter so a unique valid answer exists but is absent from the original choices.",
+    "candidate_types": {
+      "function_plot": ["mathvista-23", "mathvista-65", "mathvista-137", "mathvista-170", "mathvista-302", "mathvista-329", "mathvista-369", "mathvista-762", "mathvista-847", "mathvista-962"],
+      "numeric_geometry": ["mathvista-160", "mathvista-176", "mathvista-236", "mathvista-283", "mathvista-310", "mathvista-333", "mathvista-386", "mathvista-408", "mathvista-583", "mathvista-665", "mathvista-678", "mathvista-713", "mathvista-716", "mathvista-737", "mathvista-757", "mathvista-815", "mathvista-816", "mathvista-822", "mathvista-897", "mathvista-921"],
+      "table_or_chart": ["mathvista-323", "mathvista-349", "mathvista-389", "mathvista-696", "mathvista-896"]
+    }
+  },
+  "scheme_two_answer_follows_image": {
+    "description": "Keep the task wording fixed; change a visual parameter and regenerate choices so exactly one choice equals the new verified answer.",
+    "candidate_types": {
+      "function_plot": ["mathvista-23", "mathvista-65", "mathvista-117", "mathvista-137", "mathvista-170", "mathvista-302", "mathvista-308", "mathvista-329", "mathvista-369", "mathvista-452", "mathvista-762", "mathvista-847", "mathvista-962"],
+      "numeric_geometry": ["mathvista-160", "mathvista-176", "mathvista-236", "mathvista-250", "mathvista-257", "mathvista-283", "mathvista-310", "mathvista-318", "mathvista-333", "mathvista-386", "mathvista-388", "mathvista-408", "mathvista-583", "mathvista-665", "mathvista-678", "mathvista-713", "mathvista-716", "mathvista-737", "mathvista-757", "mathvista-804", "mathvista-815", "mathvista-816", "mathvista-822", "mathvista-897", "mathvista-921"],
+      "table_or_chart": ["mathvista-87", "mathvista-312", "mathvista-321", "mathvista-323", "mathvista-349", "mathvista-389", "mathvista-696", "mathvista-896"]
+    }
+  },
+  "recommended_first_pilot": [
+    "mathvista-23",
+    "mathvista-65",
+    "mathvista-137",
+    "mathvista-160",
+    "mathvista-236",
+    "mathvista-283",
+    "mathvista-333",
+    "mathvista-408",
+    "mathvista-716",
+    "mathvista-323",
+    "mathvista-896"
+  ],
+  "not_suitable_for_first_pilot": [
+    "puzzle_test",
+    "abstract_scene",
+    "scientific_figure",
+    "shared_image_cluster_without_cluster_level_sampling",
+    "items_where_the_changed_number_is_repeated_in_question_text",
+    "items_with_unclear_topology_or_multiple_unresolved_diagram_relations",
+    "mathvista-950_until_the_official_issue_view_is_resolved"
+  ],
+  "required_review": "All IDs are provisional candidates. No image has been modified and no answer has been independently validated in this file.",
+  "model_calls_performed": 0
+}
